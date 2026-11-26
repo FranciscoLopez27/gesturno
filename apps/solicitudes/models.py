@@ -122,8 +122,8 @@ class Solicitud(BaseModel):
     
     def save(self, *args, **kwargs):
         anterior = self.estado_anterior()
-        se_aprueba_ahora = self.estado == "aprobada" and anterior != "aprobada"
-        se_revierte_ahora = anterior == "aprobada" and self.estado != "aprobada"
+        se_aprueba_ahora = self.estado == 'aprobada' and anterior != 'aprobada'
+        se_revierte_ahora = anterior == 'aprobada' and self.estado != 'aprobada'
 
         super().save(*args, **kwargs)
         if self.tipo.descuenta_saldo and (se_aprueba_ahora or se_revierte_ahora):
