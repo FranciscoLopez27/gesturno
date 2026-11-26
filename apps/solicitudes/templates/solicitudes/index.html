@@ -8,10 +8,36 @@
         </div>
     </div>
     <div class="row">
-        <div class="col s12">
-            <div class="card-panel teal lighten-5">
-                <i class="material-icons left">beach_access</i>
-                <b>Saldo de vacaciones:</b> {{ user.perfil.dias_vacaciones|default:"0" }} días hábiles disponibles
+        <div class="col s12 m4">
+            <div class="card-panel white resumen">
+                <i class="material-icons teal-text text-darken-2">beach_access</i>
+                <div>
+                    <div class="resumen-titulo">Saldo de vacaciones</div>
+                    <div class="resumen-valor">{{ user.perfil.dias_vacaciones|default:"0" }} días hábiles</div>
+                </div>
+            </div>
+        </div>
+        <div class="col s12 m4">
+            <div class="card-panel white resumen">
+                <i class="material-icons amber-text text-darken-3">wb_sunny</i>
+                <div>
+                    <div class="resumen-titulo">Próximo turno</div>
+                    {% if proximo_turno %}
+                        <div class="resumen-valor">{{ proximo_turno.get_jornada_display }} · {{ proximo_turno.fecha|date:"D d/m" }}</div>
+                        <div>{{ proximo_turno.hora_inicio|time:"H:i" }} a {{ proximo_turno.hora_termino|time:"H:i" }}</div>
+                    {% else %}
+                        <div class="resumen-valor">Sin turnos asignados</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col s12 m4">
+            <div class="card-panel white resumen borde-ambar">
+                <i class="material-icons amber-text text-darken-3">schedule</i>
+                <div>
+                    <div class="resumen-titulo">Solicitudes pendientes</div>
+                    <div class="resumen-valor">{{ pendientes }} pendiente{{ pendientes|pluralize }}</div>
+                </div>
             </div>
         </div>
     </div>
