@@ -9,6 +9,14 @@
     </div>
     <div class="row">
         <div class="col s12">
+            <div class="card-panel teal lighten-5">
+                <i class="card-panel teal lighten-5">
+                <b>Saldo de vacaciones:</b> {{ user.perfil.dias_vacaciones|default:"0" }} días hábiles disponibles
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col s12">
             {% if not solicitudes %}
                 <div class="card-panel teal lighten-5">
                     <span>No tienes solicitudes registradas</span>

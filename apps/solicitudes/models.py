@@ -121,16 +121,18 @@ class Solicitud(BaseModel):
             raise ValidationError(errores)
     
     def save(self, *args, **kwargs):
-        # ¿Se está aprobando en este momento? (hay que revisarlo ANTES de guardar)
-        se_aprueba_ahora = self.estado == 'aprobada' and self.estado_anterior() != 'aprobada'
+        anterior = self.estado_anterior()
+        se_aprueba_ahora = self.estado == "aprobada" and anterior != "aprobada"
+        se_revierte_ahora = anterior == "aprobada" and self.estado != "aprobada"
 
         super().save(*args, **kwargs)
-
-        # Si se acaba de aprobar y el tipo descuenta saldo, restar los días del perfil
-        if se_aprueba_ahora and self.tipo.descuenta_saldo:
+        if self.tipo.descuenta_saldo and (se_aprueba_ahora or se_revierte_ahora):
             perfil = Perfil.objects.filter(usuario_id=self.trabajador_id).first()
             if perfil:
-                perfil.dias_vacaciones = max(0, perfil.dias_vacaciones - self.dias_habiles())
+                if se_aprueba_ahora:
+                    perfil.dias_vacaciones = max(0, perfil.dias_vacaciones-self.dias_habiles())
+                else:
+                    perfil.dias_vacaciones += self.dias_habiles()
                 perfil.save()
 
 
