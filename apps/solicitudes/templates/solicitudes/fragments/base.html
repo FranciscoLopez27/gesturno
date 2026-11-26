@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -7,8 +8,11 @@
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <!-- Compiled and minified CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/css/materialize.min.css">
+    <link rel="manifest" href="{% url 'solicitudes:manifest' %}">
+    <meta name="theme-color" content="#00796b">
+    <link rel="apple-touch-icon" href="{% static 'solicitudes/icons/icon-192.png' %}">
     <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
 
     <style>
         .errorlist {
@@ -69,16 +73,24 @@
         $('.button-collapse').sideNav();
         $('select').material_select();
 
-         $('.datepicker').pickadate({
+        $('.datepicker').pickadate({
             selectMonths: true, // Creates a dropdown to control month
             selectYears: 15, // Creates a dropdown of 15 years to control year,
             today: 'Today',
             clear: 'Clear',
             close: 'Ok',
             closeOnSelect: false // Close upon selecting a date,
-          });
+        });
     });
 </script>
+<script>
+    if ('serviceWorker' in navigator){
+        window.addEventListener('load', function () {
+            navigator.serviceWorker.register("{% url 'solicitudes:sw' %}");
+        });
+    }
+</script>
+
 
 </body>
 </html>
