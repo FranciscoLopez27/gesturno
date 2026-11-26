@@ -40,7 +40,7 @@
                             <td>{{ solicitud.fecha_inicio|date:"d/m/Y" }}</td>
                             <td>{{ solicitud.fecha_termino|date:"d/m/Y" }}</td>
                             <td>{{ solicitud.dias_habiles }}</td>
-                            <td>{{ solicitud.get_estado_display }}</td>
+                            <td><span class="chip estado-{{ solicitud.estado }}">{{ solicitud.get_estado_display }}</span></td>
                             <td width="20%">
                                 <a href="{{ solicitud.get_detail_url }}">Ver</a>
                                 {% if solicitud.estado == 'pendiente' %}

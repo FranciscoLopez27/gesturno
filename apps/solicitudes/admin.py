@@ -12,6 +12,7 @@ class TipoSolicitudAdmin(admin.ModelAdmin):
 class SolicitudAdmin(admin.ModelAdmin):
     list_display = ('trabajador', 'tipo', 'fecha_inicio', 'fecha_termino', 'estado')
     list_filter = ('tipo','estado')
+    list_editable = ('estado',)
 
 @admin.register(Perfil)
 class PerfilAdmin(admin.ModelAdmin):

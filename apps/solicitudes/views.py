@@ -33,26 +33,30 @@ def log_in(request):
             context['message'] = 'Usuario o contraseña incorrecta'
     return render(request, 'solicitudes/login.html', context)
 
-
 # decorador para restringir el acceso a solo usuarios autenticados
 @login_required
 def log_out(request):
     logout(request)
     return redirect('solicitudes:log-in')
 
-
 @login_required
 def solicitud_list(request):
     solicitudes = Solicitud.objects.filter(trabajador=request.user)
-    return render(request, 'solicitudes/index.html', {'solicitudes':solicitudes})
-
+    proximo_turno = Turno.objects.filter(
+        trabajador=request.user,
+        fecha__gte=timezone.localdate()
+    ).first()
+    pendientes = solicitudes.filter(estado='pendiente').count()
+    return render(request, 'solicitudes/index.html', {
+        'solicitudes':solicitudes,
+        'proximo_turno': proximo_turno,
+        'pendientes': pendientes})
 
 @login_required
 def solicitud_detail(request, pk):
     solicitud = get_object_or_404(Solicitud, pk=pk, trabajador=request.user)
 
     return render(request, 'solicitudes/detail.html', {'solicitud': solicitud})
-
 
 @login_required
 def solicitud_create(request, **kwargs):
@@ -65,7 +69,6 @@ def solicitud_create(request, **kwargs):
         form.save()
         return redirect('solicitudes:home')
     return render(request, 'solicitudes/form.html', {'form': form})
-
 
 @login_required
 def solicitud_update(request, pk):
@@ -81,7 +84,6 @@ def solicitud_update(request, pk):
         return redirect('solicitudes:home')
     return render(request, 'solicitudes/form.html', {'form': form})
 
-
 @login_required
 def solicitud_delete(request, pk):
     solicitud = get_object_or_404(Solicitud, pk=pk, trabajador=request.user, estado='pendiente')
@@ -89,7 +91,6 @@ def solicitud_delete(request, pk):
         solicitud.delete()
         return redirect('solicitudes:home')
     return render(request, 'solicitudes/confirm_delete.html', {'solicitud': solicitud})
-
 
 @login_required
 def tipo_list(request):
