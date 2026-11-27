@@ -72,7 +72,7 @@ export function AppProvider({ children }) {
       desdeLargo: desde,
       hastaLargo: hasta,
       duracion: dias === 1 ? '1 día hábil' : dias + ' días hábiles',
-      saldo: datos.trabajador.saldoVacaciones + ' días',
+      saldo: tipo === 'Vacaciones' ? datos.trabajador.saldoVacaciones + ' días' : '—',
       saldoSiAprueba: tipo === 'Vacaciones' ? datos.trabajador.saldoVacaciones - dias + ' días' : '—',
       canal: 'App móvil',
       enviada: 'Hoy',
