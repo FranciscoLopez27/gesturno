@@ -13,6 +13,9 @@ import Notificaciones from './pages/trabajador/Notificaciones'
 import JefaturaInicio from './pages/jefatura/JefaturaInicio'
 import WebPlanificacion from './pages/jefatura/WebPlanificacion'
 import WebSolicitudes from './pages/jefatura/WebSolicitudes'
+import JefaBandeja from './pages/jefatura/JefaBandeja'
+import JefaDetalle from './pages/jefatura/JefaDetalle'
+import JefaCobertura from './pages/jefatura/JefaCobertura'
 
 function App() {
   return (
@@ -34,6 +37,11 @@ function App() {
       <Route path="/jefatura" element={<JefaturaInicio />} />
       <Route path="/jefatura/planificacion" element={<WebPlanificacion />} />
       <Route path="/jefatura/aprobaciones" element={<WebSolicitudes />} />
+
+      {/* Jefatura: versión móvil (celular) */}
+      <Route path="/jefatura/bandeja" element={<JefaBandeja />} />
+      <Route path="/jefatura/solicitudes/:id" element={<JefaDetalle />} />
+      <Route path="/jefatura/cobertura" element={<JefaCobertura />} />
 
       {/* Cualquier otra ruta vuelve al login */}
       <Route path="*" element={<Navigate to="/" />} />
