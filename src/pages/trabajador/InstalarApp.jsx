@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { Info } from 'lucide-react'
 import Encabezado from '../../components/Encabezado'
+import BarraNav from '../../components/BarraNav'
 
 const pasos = {
   iphone: [
@@ -20,9 +21,9 @@ function InstalarApp() {
   const [sistema, setSistema] = useState('iphone')
 
   return (
-    <div className="movil">
+    <div className="movil trabajador">
       <Encabezado titulo="Instalar app" volver="/perfil" />
-      <main className="contenido" style={{ gap: 16 }}>
+      <main className="contenido angosto" style={{ gap: 16 }}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, textAlign: 'center', padding: '4px 8px' }}>
           <span style={{ width: 64, height: 64, borderRadius: 16, background: '#00705E', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <span className="logo-gt" style={{ width: 32, height: 28, borderWidth: 3, fontSize: 12, color: '#FFFFFF' }}>GT</span>
@@ -57,6 +58,7 @@ function InstalarApp() {
           </div>
         )}
       </main>
+      <BarraNav soloEscritorio />
     </div>
   )
 }

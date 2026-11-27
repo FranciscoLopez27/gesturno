@@ -6,6 +6,7 @@ import { useApp } from '../../context/AppContext'
 import useOnline from '../../hooks/useOnline'
 import { leerFecha, diasHabiles } from '../../data/utilidades'
 import Encabezado from '../../components/Encabezado'
+import BarraNav from '../../components/BarraNav'
 
 function NuevaSolicitud() {
   const { datos, crearSolicitud } = useApp()
@@ -52,9 +53,9 @@ function NuevaSolicitud() {
   }
 
   return (
-    <div className="movil">
+    <div className="movil trabajador">
       <Encabezado titulo="Nueva solicitud" volver="/solicitudes" />
-      <form className="contenido" style={{ gap: 18 }} onSubmit={enviar}>
+      <form className="contenido angosto" style={{ gap: 18 }} onSubmit={enviar}>
         {!online && (
           <div className="aviso aviso-oscuro">
             <WifiOff size={20} style={{ flexShrink: 0 }} />
@@ -119,6 +120,7 @@ function NuevaSolicitud() {
           Enviar solicitud
         </button>
       </form>
+      <BarraNav soloEscritorio />
     </div>
   )
 }

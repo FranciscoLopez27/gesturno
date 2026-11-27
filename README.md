@@ -52,7 +52,7 @@ Para ver la conexión entre los dos roles: entra como Jefatura, aprueba una soli
 **Login**
 - Elegir el rol de demostración (Trabajador o Jefatura) y entrar.
 
-**Trabajador** (pensado para celular, pero también se ve en el computador)
+**Trabajador** (responsivo: en el celular se ve como app con barra abajo; en el computador ocupa toda la pantalla con un menú lateral)
 - Inicio: saldo de vacaciones, turno de hoy, solicitudes pendientes y actividad reciente.
 - Mis turnos: calendario de la semana, con botones para pasar a la semana siguiente o volver a la anterior.
 - Mis solicitudes: lista con filtros (Todas, Pendientes, Aprobadas, Rechazadas).

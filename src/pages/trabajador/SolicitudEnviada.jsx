@@ -4,6 +4,7 @@ import { Check } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
 import { textoFechas } from '../../data/utilidades'
 import Estado from '../../components/Estado'
+import BarraNav from '../../components/BarraNav'
 
 function SolicitudEnviada() {
   const { solicitudes } = useApp()
@@ -18,7 +19,8 @@ function SolicitudEnviada() {
   ]
 
   return (
-    <div className="movil" style={{ padding: '100px 24px 40px' }}>
+    <div className="movil trabajador">
+      <div className="contenido angosto" style={{ padding: '80px 24px 40px', gap: 0 }}>
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center' }}>
         <span style={{ width: 88, height: 88, borderRadius: 44, background: '#DDF0EC', color: '#00705E', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <Check size={44} strokeWidth={2.5} />
@@ -46,6 +48,8 @@ function SolicitudEnviada() {
         <Link to="/solicitudes" className="boton">Ver mis solicitudes</Link>
         <Link to="/inicio" className="boton boton-borde">Volver al inicio</Link>
       </div>
+      </div>
+      <BarraNav soloEscritorio />
     </div>
   )
 }

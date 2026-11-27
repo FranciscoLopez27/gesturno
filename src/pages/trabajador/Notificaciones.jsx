@@ -1,6 +1,7 @@
 // Lista de notificaciones (se pueden marcar como leídas)
 import { useApp } from '../../context/AppContext'
 import Encabezado from '../../components/Encabezado'
+import BarraNav from '../../components/BarraNav'
 import IconoNotificacion from '../../components/IconoNotificacion'
 
 function Notificaciones() {
@@ -8,17 +9,17 @@ function Notificaciones() {
   const todasLeidas = sinLeer === 0
 
   return (
-    <div className="movil">
+    <div className="movil trabajador">
       <Encabezado titulo="Notificaciones" volver="/inicio" />
 
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 16px' }}>
+      <div className="angosto" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 16px' }}>
         <h2 className="etiqueta-seccion">RECIENTES</h2>
         <button className="enlace-boton" onClick={() => marcarTodas(!todasLeidas)}>
           {todasLeidas ? 'Marcar como no leídas' : 'Marcar todas como leídas'}
         </button>
       </div>
 
-      <ul style={{ listStyle: 'none', margin: 0, padding: 0, flex: 1 }}>
+      <ul className="angosto" style={{ listStyle: 'none', margin: 0, padding: 0, flex: 1 }}>
         {notificaciones.map((n) => (
           // Al tocar una notificación se marca como leída
           <li key={n.id} onClick={() => marcarLeida(n.id)}
@@ -35,6 +36,7 @@ function Notificaciones() {
           </li>
         ))}
       </ul>
+      <BarraNav soloEscritorio />
     </div>
   )
 }

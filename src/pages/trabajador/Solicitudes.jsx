@@ -24,7 +24,7 @@ function Solicitudes() {
   const lista = mias.filter((s) => filtros[filtro] === null || s.estado === filtros[filtro])
 
   return (
-    <div className="movil">
+    <div className="movil trabajador">
       <Encabezado titulo="Mis solicitudes" />
 
       <div className="filtros" role="group" aria-label="Filtrar por estado">
@@ -37,6 +37,7 @@ function Solicitudes() {
       </div>
 
       <main className="contenido con-boton" style={{ gap: 10, paddingTop: 12 }}>
+        <div className="grilla">
         {lista.map((s) => (
           <Link key={s.id} to={'/solicitudes/' + s.id} className="tarjeta fila-item">
             <span className="icono-cuadro" style={{ width: 38, height: 38, borderRadius: 10 }}>
@@ -53,6 +54,7 @@ function Solicitudes() {
             <ChevronRight size={20} style={{ alignSelf: 'center' }} />
           </Link>
         ))}
+        </div>
 
         {lista.length === 0 && (
           <p className="texto-gris" style={{ marginTop: 40, textAlign: 'center', fontSize: 14 }}>

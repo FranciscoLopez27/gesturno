@@ -24,9 +24,9 @@ function Perfil() {
   ]
 
   return (
-    <div className="movil">
+    <div className="movil trabajador">
       <Encabezado titulo="Perfil" />
-      <main className="contenido" style={{ gap: 16, paddingTop: 24 }}>
+      <main className="contenido angosto" style={{ gap: 16, paddingTop: 24 }}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, textAlign: 'center' }}>
           <span style={{ width: 76, height: 76, borderRadius: 38, background: '#00705E', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 26, fontWeight: 700 }}>
             {yo.id}

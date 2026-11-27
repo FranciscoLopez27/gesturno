@@ -383,6 +383,89 @@ h1, h2, h3, p { margin: 0; }
   display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px;
 }
 
+/* Partes del menú que solo se ven en el computador */
+.menu-marca, .menu-extra, .menu-usuario { display: none !important; }
+.solo-escritorio { display: none; }
+.grilla { display: flex; flex-direction: column; gap: 10px; }
+
+/* =========================================================
+   Trabajador en el computador (1024px o más):
+   la app deja de verse como celular y ocupa toda la pantalla,
+   con un menú lateral en vez de la barra de abajo.
+   ========================================================= */
+@media (min-width: 1024px) {
+  .movil.trabajador {
+    max-width: none;
+    box-shadow: none;
+    padding-left: 250px;
+  }
+  .trabajador .encabezado { padding: 14px 32px; }
+  .trabajador .encabezado .logo-gt { visibility: hidden; } /* el logo ya está en el menú */
+  .trabajador .contenido {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px;
+  }
+  .trabajador .angosto { width: 100%; max-width: 720px; margin-left: auto; margin-right: auto; }
+  .trabajador .filtros { max-width: 1100px; width: 100%; margin: 0 auto; padding: 24px 32px 0; }
+
+  /* Las tarjetas se ordenan en columnas */
+  .trabajador .grilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 14px;
+  }
+
+  /* La barra de abajo pasa a ser un menú lateral verde oscuro */
+  .trabajador .barra-nav,
+  .trabajador .barra-nav.solo-escritorio {
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: 250px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: #00483D;
+    border: none;
+    padding: 24px 16px;
+    z-index: 10;
+  }
+  .trabajador .barra-nav a {
+    flex-direction: row;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    border-top: none;
+    color: #E3F1EE;
+    font-size: 15px;
+  }
+  .trabajador .barra-nav a.active { background: #00705E; color: #FFFFFF; }
+  .trabajador .menu-marca, .trabajador .menu-extra, .trabajador .menu-usuario { display: flex !important; }
+  .trabajador .menu-marca { align-items: center; gap: 12px; padding: 0 8px 24px; color: #FFFFFF; }
+  .trabajador .menu-marca .logo {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: #FFFFFF; color: #00705E;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+  }
+  .trabajador .menu-marca b, .trabajador .menu-usuario b { display: block; font-size: 16px; }
+  .trabajador .menu-marca small, .trabajador .menu-usuario small { color: #BFE0D8; font-size: 12px; }
+  .trabajador .menu-usuario {
+    margin-top: auto;
+    align-items: center; gap: 12px;
+    padding: 12px 8px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+  }
+  .trabajador .menu-usuario b { font-size: 14px; }
+  .trabajador .menu-usuario .avatar { background: #E3F1EE; color: #00483D; width: 36px; height: 36px; }
+
+  /* El botón naranjo queda en la esquina de la pantalla */
+  .trabajador .boton-flotante { bottom: 32px; right: 32px; }
+  .trabajador .sin-conexion { padding-left: 32px; }
+}
+
 /* =========================================================
    Versión web de la jefatura (escritorio)
    ========================================================= */

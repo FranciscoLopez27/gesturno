@@ -3,6 +3,7 @@ import { useParams, useNavigate, Navigate } from 'react-router-dom'
 import { Lock } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
 import Encabezado from '../../components/Encabezado'
+import BarraNav from '../../components/BarraNav'
 import Estado from '../../components/Estado'
 import IconoTipo from '../../components/IconoTipo'
 
@@ -24,9 +25,9 @@ function DetalleSolicitud() {
   const historial = [...s.historial].reverse()
 
   return (
-    <div className="movil">
+    <div className="movil trabajador">
       <Encabezado titulo="Detalle de solicitud" volver="/solicitudes" />
-      <main className="contenido" style={{ gap: 14 }}>
+      <main className="contenido angosto" style={{ gap: 14 }}>
         <div className="tarjeta" style={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             <span className="icono-cuadro"><IconoTipo tipo={s.tipo} size={22} /></span>
@@ -76,6 +77,7 @@ function DetalleSolicitud() {
           <button className="boton boton-peligro" onClick={cancelar}>Cancelar solicitud</button>
         )}
       </main>
+      <BarraNav soloEscritorio />
     </div>
   )
 }

@@ -19,7 +19,7 @@ function Inicio() {
   const pendientes = solicitudes.filter((s) => s.trabajadorId === yo.id && s.estado === 'Pendiente').length
 
   return (
-    <div className="movil">
+    <div className="movil trabajador">
       <Encabezado titulo="Inicio" />
       {!online && <AvisoSinConexion />}
 
@@ -29,6 +29,8 @@ function Inicio() {
           <h2 style={{ fontSize: 26, fontWeight: 500, marginTop: 4 }}>Hola, {yo.primerNombre}</h2>
         </div>
 
+        {/* En el computador estas tres tarjetas quedan una al lado de la otra */}
+        <div className="grilla">
         <Link to="/perfil" className="tarjeta tarjeta-enlace">
           <span className="icono-cuadro"><Umbrella size={22} /></span>
           <span className="columna">
@@ -54,6 +56,7 @@ function Inicio() {
           </span>
           <ChevronRight size={20} />
         </Link>
+        </div>
 
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 12 }}>
           <h3 style={{ fontSize: 16, fontWeight: 500 }}>Actividad reciente</h3>

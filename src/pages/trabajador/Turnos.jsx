@@ -24,7 +24,7 @@ function Turnos() {
   if (vacaciones && vacaciones.estado === 'Rechazada') textoVacaciones = 'Solicitud rechazada'
 
   return (
-    <div className="movil">
+    <div className="movil trabajador">
       <Encabezado titulo="Mis turnos" />
       {!online && <AvisoSinConexion />}
 
@@ -42,6 +42,7 @@ function Turnos() {
           </button>
         </div>
 
+        <div className="grilla">
         {info.dias.map((dia, i) => {
           const letra = misTurnos[i]
           const turno = datos.tiposTurno[letra]
@@ -67,6 +68,7 @@ function Turnos() {
             </div>
           )
         })}
+        </div>
 
         {!online && (
           <div className="aviso aviso-punteado" style={{ marginTop: 6 }}>
