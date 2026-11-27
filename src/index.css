@@ -404,7 +404,7 @@ h1, h2, h3, p { margin: 0; }
   font-size: 13px; font-weight: 700;
 }
 .web-menu nav { display: flex; flex-direction: column; gap: 4px; }
-.web-menu nav a, .web-menu nav span {
+.web-menu nav a, .web-menu nav > span {
   display: flex; align-items: center; gap: 12px;
   padding: 12px;
   border-radius: 10px;
@@ -412,7 +412,7 @@ h1, h2, h3, p { margin: 0; }
   text-decoration: none;
   font-size: 15px; font-weight: 500;
 }
-.web-menu nav span { opacity: 0.55; cursor: not-allowed; }
+.web-menu nav > span { opacity: 0.55; cursor: not-allowed; }
 .web-menu nav a.active { background: #00705E; color: #FFFFFF; font-weight: 700; }
 .web-menu .contador-menu {
   margin-left: auto;

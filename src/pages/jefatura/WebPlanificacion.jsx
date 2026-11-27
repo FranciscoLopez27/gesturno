@@ -21,7 +21,7 @@ function WebPlanificacion() {
   cobertura.forEach((dia, i) => {
     ['M', 'T', 'N'].forEach((t) => {
       if (dia[t] < minimo) {
-        problemas.push(`el turno ${nombresTurno[t]} del ${semana.dias[i].nombre} tiene ${dia[t]} de ${minimo} personas`)
+        problemas.push(`turno ${nombresTurno[t]} del ${semana.dias[i].nombre} tiene ${dia[t]} de ${minimo} personas`)
       }
     })
   })
