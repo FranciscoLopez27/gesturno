@@ -10,6 +10,9 @@ import DetalleSolicitud from './pages/trabajador/DetalleSolicitud'
 import NuevaSolicitud from './pages/trabajador/NuevaSolicitud'
 import SolicitudEnviada from './pages/trabajador/SolicitudEnviada'
 import Notificaciones from './pages/trabajador/Notificaciones'
+import JefaturaInicio from './pages/jefatura/JefaturaInicio'
+import WebPlanificacion from './pages/jefatura/WebPlanificacion'
+import WebSolicitudes from './pages/jefatura/WebSolicitudes'
 
 function App() {
   return (
@@ -26,6 +29,11 @@ function App() {
       <Route path="/notificaciones" element={<Notificaciones />} />
       <Route path="/perfil" element={<Perfil />} />
       <Route path="/instalar" element={<InstalarApp />} />
+
+      {/* Jefatura: versión web (escritorio) */}
+      <Route path="/jefatura" element={<JefaturaInicio />} />
+      <Route path="/jefatura/planificacion" element={<WebPlanificacion />} />
+      <Route path="/jefatura/aprobaciones" element={<WebSolicitudes />} />
 
       {/* Cualquier otra ruta vuelve al login */}
       <Route path="*" element={<Navigate to="/" />} />
