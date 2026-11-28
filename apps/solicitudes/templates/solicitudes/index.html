@@ -48,7 +48,7 @@
                     <span>No tienes solicitudes registradas</span>
                 </div>
             {% else %}
-                <table class="striped centered white z-depth-1">
+                <table class="striped centered white z-depth-1 hide-on-small-only">
                     <thead>
                     <tr>
                         <th>Tipo</th>
@@ -78,6 +78,29 @@
                     {% endfor %}
                     </tbody>
                 </table>
+                <div class="hide-on-med-and-up">
+                    {% for solicitud in solicitudes %}
+                        {% with dias=solicitud.dias_habiles %}
+                        <div class="card-panel white">
+                            <div class="solicitud-movil-encabezado">
+                                <b>{{ solicitud.tipo }}</b>
+                                <span class="chip estado-{{ solicitud.estado }}">{{ solicitud.get_estado_display }}</span>
+                            </div>
+                            <p class="grey-text text-darken-1">
+                                {{ solicitud.fecha_inicio|date:"d/m/Y" }} al {{ solicitud.fecha_termino|date:"d/m/Y" }}
+                                · {{ dias }} día{{ dias|pluralize }} hábil{{ dias|pluralize:"es" }}
+                            </p>
+                            <div class="solicitud-movil-acciones">
+                                <a href="{{ solicitud.get_detail_url }}">Ver</a>
+                                {% if solicitud.estado == 'pendiente' %}
+                                    <a href="{{ solicitud.get_edit_url }}">Editar</a>
+                                    <a href="{{ solicitud.get_delete_url }}" class="red-text">Cancelar</a>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endwith %}
+                    {% endfor %}
+                </div>                
             {% endif %}
         </div>
     </div>

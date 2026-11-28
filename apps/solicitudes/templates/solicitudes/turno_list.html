@@ -1,11 +1,12 @@
 {% extends 'solicitudes/fragments/base.html' %}
 {% block main-content %}
     <h4>Mis próximos turnos</h4>
+    {% now "Y-m-d" as hoy %}
 
     {% if not turnos %}
         <div class="card-panel teal lighten-5">No tienes turnos asignados desde hoy en adelante.</div>
     {% else %}
-        <table class="striped white z-depth-1">
+        <table class="striped white z-depth-1 hide-on-small-only">
             <thead>
                 <tr>
                     <th>Fecha</th>
@@ -17,13 +18,36 @@
             <tbody>
                 {% for turno in turnos %}
                     <tr>
-                        <td>{{ turno.fecha|date:"D d/m/Y" }}</td>
-                        <td>{{ turno.get_jornada_display }}</td>
+                        <td>
+                            {{ turno.fecha|date:"D d/m/Y" }}
+                            {% if turno.fecha|date:"Y-m-d" == hoy %}<b class="teal-text"> · Hoy</b>{% endif %}
+                        </td>
+                        <td><span class="chip jornada-{{ turno.jornada }}">{{ turno.get_jornada_display }}</span></td>
                         <td>{{ turno.hora_inicio|time:"H:i" }} a {{ turno.hora_termino|time:"H:i" }}</td>
                         <td>{{ turno.observacion }}</td>
                     </tr>
                 {% endfor %}
             </tbody>
         </table>
+
+        <div class="hide-on-med-and-up">
+            {% for turno in turnos %}
+                <div class="card-panel white turno-movil {% if turno.fecha|date:'Y-m-d' == hoy %}turno-hoy{% endif %}">
+                    <div class="turno-fecha">
+                        <div class="turno-dia">{{ turno.fecha|date:"D" }}</div>
+                        <div class="turno-numero">{{ turno.fecha|date:"d" }}</div>
+                        <div class="turno-mes">{{ turno.fecha|date:"M" }}</div>
+                    </div>
+                    <div>
+                        <span class="chip jornada-{{ turno.jornada }}">{{ turno.get_jornada_display }}</span>
+                        {% if turno.fecha|date:"Y-m-d" == hoy %}<span class="chip teal darken-2 white-text">Hoy</span>{% endif %}
+                        <div>{{ turno.hora_inicio|time:"H:i" }} a {{ turno.hora_termino|time:"H:i" }}</div>
+                        {% if turno.observacion %}
+                            <div class="grey-text">{{ turno.observacion }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
     {% endif %}
 {% endblock %}
