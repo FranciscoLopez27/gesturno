@@ -139,6 +139,7 @@ Para comprobar la instalación: `F12` → pestaña **Application** → **Manifes
 ```
 gesturno/
 ├── crud/                          Configuración del proyecto (settings y URLs principales)
+├── docs/                          Mockups de la aplicación móvil y del panel web
 ├── apps/solicitudes/              Aplicación principal
 │   ├── models.py                  Modelos: TipoSolicitud, Solicitud, Turno y Perfil
 │   ├── forms.py                   Formularios de solicitud y de inicio de sesión
@@ -169,6 +170,10 @@ gesturno/
 - Si se elimina desde el panel una solicitud de vacaciones ya aprobada, los días no se devuelven al saldo.
 - La jefatura trabaja desde el panel de administración de Django; aún no tiene pantallas propias en el sitio.
 - La aplicación funciona en un servidor local; todavía no está publicada en internet.
+
+## Mockups
+
+Diseño de la aplicación móvil del trabajador, del panel web de la jefatura y de la integración entre ambos, elaborado con Claude Design: [docs/mockups_gesturno.pdf](docs/mockups_gesturno.pdf)
 
 ## Autores
 
