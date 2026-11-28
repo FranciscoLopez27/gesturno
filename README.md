@@ -32,9 +32,12 @@ Repositorio: https://github.com/FranciscoLopez27/gesturno
 ## Novedades de la versión 2 (semanas 8 y 9)
 
 - **Aplicación instalable (PWA):** manifiesto web, íconos, *service worker* y página sin conexión. Se instala desde Chrome o Edge sin tienda de aplicaciones.
+- **Diseño adaptado a celular:** en pantallas pequeñas, las solicitudes y los turnos se muestran como tarjetas y el menú lateral (☰) funciona correctamente.
+- **Inicio con resumen:** tarjetas con el saldo de vacaciones, el próximo turno y las solicitudes pendientes.
+- **Estados y jornadas con color:** pendiente, aprobada y rechazada; mañana, tarde y noche, con el turno de hoy destacado.
+- **Nuevo inicio de sesión:** tarjeta centrada con el logo de la aplicación.
 - **Devolución de saldo:** al revertir unas vacaciones aprobadas, los días vuelven al saldo del trabajador.
-- **Saldo visible:** la página de inicio muestra los días de vacaciones disponibles.
-- **Menú móvil:** el menú lateral (☰) funciona en pantallas pequeñas.
+- **Aprobación rápida para la jefatura:** el estado de las solicitudes se puede cambiar directamente desde el listado del panel de administración.
 
 ## Requisitos
 
