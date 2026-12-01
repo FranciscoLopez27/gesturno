@@ -1,62 +1,77 @@
 # GesTurno
 
-Aplicación web para la gestión de turnos, días libres, vacaciones y permisos de equipos de trabajo. Se puede usar desde el navegador o **instalar como aplicación** en el computador o el celular (PWA), sin pasar por una tienda de aplicaciones.
+GesTurno es una aplicación para que los equipos que trabajan por turnos puedan **revisar sus horarios y pedir días libres, vacaciones y permisos** sin depender de una planilla Excel.
 
-Proyecto del ramo **Taller de Desarrollo Web y Móvil (APTC106)**, Universidad Andrés Bello. Construido a partir del ejemplo de CRUD entregado en clases y adaptado a la propuesta GesTurno.
+- El **trabajador** la usa desde el celular: ve su saldo de vacaciones, su próximo turno y sus solicitudes.
+- La **jefatura** la usa desde el computador: aprueba o rechaza solicitudes y organiza los turnos.
 
-Repositorio: https://github.com/FranciscoLopez27/gesturno
+Se puede abrir desde el navegador o **instalar como aplicación** en el computador o el celular, sin pasar por una tienda de aplicaciones.
 
-## Funcionalidades
+Proyecto del ramo **Taller de Desarrollo Web y Móvil (APTC106)**, Universidad Andrés Bello.
 
-**Trabajadores** (desde el sitio o la app instalada):
+## Qué hay en este repositorio
+
+| Parte | Dónde está | Para qué sirve |
+|---|---|---|
+| **Sistema GesTurno (Django)** | Carpeta principal | La aplicación real, con base de datos, usuarios y reglas de negocio. |
+| **Maqueta interactiva (React)** | Carpeta [`maqueta/`](maqueta/) | Los mockups convertidos en pantallas navegables, incluidas las de la jefatura. Publicada en **https://gesturno-app.vercel.app** |
+| **Mockups de diseño (PDF)** | [`docs/mockups_gesturno.pdf`](docs/mockups_gesturno.pdf) | El diseño de todas las pantallas de la app móvil y de la web. |
+
+La maqueta tiene su propio README con las instrucciones para probarla: [maqueta/README.md](maqueta/README.md).
+
+## Qué puede hacer cada usuario
+
+**Trabajador**
 - Iniciar y cerrar sesión.
-- Ver su saldo de vacaciones disponible en la página de inicio.
-- Crear, ver, editar y cancelar sus solicitudes (vacaciones, permiso médico, matrimonio, nacimiento y día administrativo).
-- Ver solo sus propias solicitudes; no pueden ver ni modificar las de otros.
-- Editar o cancelar solicitudes solo mientras están pendientes.
+- Ver en la página de inicio su saldo de vacaciones, su próximo turno y sus solicitudes pendientes.
+- Pedir vacaciones, permiso médico, permiso por matrimonio o nacimiento y día administrativo.
+- Ver, editar o cancelar sus solicitudes mientras estén pendientes.
+- Ver solo sus propias solicitudes (no las de otros).
 - Consultar sus próximos turnos.
 
-**Jefatura o administración** (desde el panel de administración de Django):
-- Configurar los tipos de solicitud y sus reglas.
-- Aprobar o rechazar solicitudes.
+**Jefatura** (desde el panel de administración)
+- Aprobar o rechazar solicitudes directamente desde la lista, sin abrir cada una.
 - Asignar turnos.
-- Registrar el saldo de vacaciones de cada trabajador.
+- Configurar los tipos de solicitud y el saldo de vacaciones de cada trabajador.
 
-**Reglas de negocio:**
+## Reglas que revisa la aplicación
+
 1. La fecha de término no puede ser anterior a la de inicio.
-2. No se pueden crear solicitudes con fecha de inicio en el pasado.
-3. Cada tipo puede tener un máximo de días hábiles por solicitud.
-4. Algunos tipos exigen adjuntar un documento de respaldo.
-5. Las vacaciones no pueden superar el saldo disponible. Al aprobarse, sus días hábiles se descuentan del saldo; si una aprobación se revierte (a rechazada o pendiente), los días se devuelven.
+2. No se pueden pedir días en el pasado.
+3. Algunos tipos tienen un máximo de días (por ejemplo, matrimonio: 5 días).
+4. Algunos tipos piden adjuntar un documento (por ejemplo, permiso médico).
+5. No se pueden pedir más vacaciones que el saldo disponible. Al aprobarlas, los días se descuentan; si la aprobación se revierte, los días vuelven al saldo.
 
-## Novedades de la versión 2 (semanas 8 y 9)
+## Novedades de esta versión (semanas 8 y 9)
 
-- **Aplicación instalable (PWA):** manifiesto web, íconos, *service worker* y página sin conexión. Se instala desde Chrome o Edge sin tienda de aplicaciones.
-- **Diseño adaptado a celular:** en pantallas pequeñas, las solicitudes y los turnos se muestran como tarjetas y el menú lateral (☰) funciona correctamente.
-- **Inicio con resumen:** tarjetas con el saldo de vacaciones, el próximo turno y las solicitudes pendientes.
-- **Estados y jornadas con color:** pendiente, aprobada y rechazada; mañana, tarde y noche, con el turno de hoy destacado.
-- **Nuevo inicio de sesión:** tarjeta centrada con el logo de la aplicación.
-- **Devolución de saldo:** al revertir unas vacaciones aprobadas, los días vuelven al saldo del trabajador.
-- **Aprobación rápida para la jefatura:** el estado de las solicitudes se puede cambiar directamente desde el listado del panel de administración.
+- **Se puede instalar como aplicación** y muestra un aviso cuando no hay internet.
+- **Se ve bien en el celular:** las solicitudes y los turnos aparecen como tarjetas y el menú funciona.
+- **Inicio con resumen:** saldo de vacaciones, próximo turno y solicitudes pendientes.
+- **Colores** para los estados (pendiente, aprobada, rechazada) y las jornadas (mañana, tarde, noche), con el turno de hoy destacado.
+- **Nueva pantalla de inicio de sesión** con el logo de GesTurno.
+- **Devolución de saldo:** si se revierte una aprobación de vacaciones, los días vuelven al trabajador.
+- **Aprobación rápida** para la jefatura desde la lista de solicitudes.
+- **Maqueta interactiva** con las pantallas que el sistema aún no tiene (por ejemplo, las de la jefatura), publicada en internet.
 
-## Requisitos
+## Cómo ejecutarlo en tu computador
 
+Necesitas tener instalado:
 - [Python](https://www.python.org/downloads/) 3.12 o superior.
 - [Git](https://git-scm.com/downloads).
-- Google Chrome o Microsoft Edge, para instalar la aplicación (PWA).
+- Google Chrome o Microsoft Edge (para instalarla como aplicación).
 
-## Instalación en otro equipo
+Los comandos se escriben en la terminal (en Windows, PowerShell).
 
-**1. Clonar el repositorio**
+**1. Descargar el proyecto**
 
 ```bash
 git clone https://github.com/FranciscoLopez27/gesturno.git
 cd gesturno
 ```
 
-**2. Crear y activar el entorno virtual**
+**2. Crear un entorno aislado para el proyecto y activarlo**
 
-Windows (PowerShell):
+Windows:
 ```powershell
 py -m venv venv
 venv\Scripts\activate
@@ -68,12 +83,9 @@ python3 -m venv venv
 source venv/bin/activate
 ```
 
-En Windows, si la activación muestra un error de permisos, ejecutar una vez y volver a intentar:
-```powershell
-Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
-```
+> En Windows, si aparece un error de permisos al activar, ejecuta una vez `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` y vuelve a intentarlo.
 
-**3. Instalar las dependencias**
+**3. Instalar lo que necesita el proyecto**
 
 ```bash
 pip install -r requirements.txt
@@ -85,31 +97,32 @@ pip install -r requirements.txt
 python manage.py migrate
 ```
 
-**5. Crear un usuario administrador (jefatura)**
+**5. Crear el usuario de la jefatura (administrador)**
 
 ```bash
 python manage.py createsuperuser
 ```
 
-## Ejecución
+Pedirá un nombre de usuario, un correo (opcional) y una contraseña.
 
-Con el entorno virtual activado:
+**6. Encender la aplicación**
 
 ```bash
 python manage.py runserver
 ```
 
-- Sitio: http://127.0.0.1:8000/
-- Panel de administración: http://127.0.0.1:8000/admin/
+Luego abre en el navegador:
+- **Sitio del trabajador:** http://127.0.0.1:8000/
+- **Panel de la jefatura:** http://127.0.0.1:8000/admin/
 
-Para detener el servidor: `Ctrl + C`.
+Para apagarla, presiona `Ctrl + C` en la terminal.
 
-## Datos iniciales
+## Cargar datos de prueba
 
-La base de datos no se incluye en el repositorio, por lo que una instalación nueva parte vacía. Desde el panel de administración (`/admin/`), con el usuario administrador:
+Una instalación nueva parte vacía. Entra al panel de la jefatura (http://127.0.0.1:8000/admin/) con el usuario del paso 5 y crea:
 
-1. **Usuarios:** crear al menos un usuario trabajador (por ejemplo, `maria.gonzalez`).
-2. **Tipos de solicitudes:** crear los tipos con sus reglas. Ejemplo:
+1. **Un usuario trabajador**, por ejemplo `maria.gonzalez` (María González).
+2. **Los tipos de solicitud**, por ejemplo:
 
    | Nombre | Días máximos | Requiere respaldo | Descuenta saldo |
    |---|---|---|---|
@@ -119,61 +132,43 @@ La base de datos no se incluye en el repositorio, por lo que una instalación nu
    | Nacimiento | 5 | No | No |
    | Día administrativo | 1 | No | No |
 
-3. **Perfiles:** crear un perfil para cada trabajador con sus días de vacaciones disponibles.
-4. **Turnos:** asignar turnos a los trabajadores desde hoy en adelante.
+3. **Un perfil** para el trabajador, con sus días de vacaciones disponibles (por ejemplo, 10).
+4. **Algunos turnos** para el trabajador, desde hoy en adelante.
 
-Luego, cerrar sesión en el panel e ingresar al sitio (http://127.0.0.1:8000/) con el usuario trabajador.
+Después cierra sesión en el panel y entra al sitio (http://127.0.0.1:8000/) con el usuario trabajador.
 
-## Instalar la aplicación (PWA)
+**Prueba rápida del saldo:** con 10 días disponibles, pide 3 días de vacaciones como trabajador; apruébalas en el panel y el saldo bajará a 7; cámbialas a rechazada y volverá a 10.
 
-1. Con el servidor corriendo, abrir http://127.0.0.1:8000/ en **Chrome** o **Edge**.
-2. Hacer clic en el ícono de **instalar** que aparece en la barra de direcciones (o en el menú ⋮ → *Transmitir, guardar y compartir* → *Instalar página como app*).
-3. GesTurno se abre en su propia ventana y queda un acceso directo en el escritorio o el menú de inicio.
+## Instalarla como aplicación
 
-Para comprobar la instalación: `F12` → pestaña **Application** → **Manifest** (nombre e íconos) y **Service workers** (estado *activated and is running*). Al marcar **Offline** y recargar, se muestra la página "Sin conexión".
+1. Con la aplicación encendida, abre http://127.0.0.1:8000/ en **Chrome** o **Edge**.
+2. Haz clic en el ícono de **instalar** que aparece en la barra de direcciones (o en el menú ⋮ → *Transmitir, guardar y compartir* → *Instalar página como app*).
+3. GesTurno se abre en su propia ventana y queda un acceso directo en el escritorio.
 
-**Nota:** los navegadores solo permiten instalar una PWA desde `localhost` o desde un sitio con HTTPS. Para instalarla en un celular, la aplicación debe estar publicada en un servidor con HTTPS.
+> Los navegadores solo permiten instalarla desde el propio computador o desde un sitio publicado con HTTPS. Por eso, en el celular por ahora solo se puede instalar la **maqueta** (https://gesturno-app.vercel.app).
 
-## Estructura del proyecto
+## Lo que falta o tiene limitaciones
+
+- Al contar los días no se descuentan los feriados.
+- El saldo de vacaciones se ingresa a mano.
+- Si se **elimina** desde el panel una solicitud de vacaciones ya aprobada, los días no vuelven al saldo.
+- Las solicitudes pendientes no reservan días, por lo que se puede pedir más de lo que se tiene mientras ninguna esté aprobada.
+- La jefatura trabaja desde el panel de administración; sus pantallas propias por ahora existen solo en la maqueta.
+- El sistema Django aún no está publicado en internet; la maqueta sí.
+
+## Cómo está organizado (para quien quiera modificarlo)
 
 ```
 gesturno/
-├── crud/                          Configuración del proyecto (settings y URLs principales)
-├── docs/                          Mockups de la aplicación móvil y del panel web
-├── apps/solicitudes/              Aplicación principal
-│   ├── models.py                  Modelos: TipoSolicitud, Solicitud, Turno y Perfil
-│   ├── forms.py                   Formularios de solicitud y de inicio de sesión
-│   ├── views.py                   Vistas (controladores)
-│   ├── urls.py                    Rutas de la aplicación (incluye manifest, service worker y página sin conexión)
-│   ├── admin.py                   Configuración del panel de administración
-│   ├── static/solicitudes/icons/  Íconos de la aplicación instalable
-│   └── templates/
-│       ├── manifest.json          Manifiesto de la PWA
-│       ├── sw.js                  Service worker
-│       ├── offline.html           Página sin conexión
-│       └── solicitudes/           Plantillas de las páginas del sitio
-├── manage.py
-└── requirements.txt
+├── apps/solicitudes/   La aplicación: datos, pantallas, reglas e instalación
+├── crud/               Configuración general del proyecto
+├── docs/               Mockups de diseño en PDF
+├── maqueta/            Maqueta interactiva en React (con su propio README)
+├── manage.py           Archivo para ejecutar los comandos de Django
+└── requirements.txt    Lista de lo que necesita el proyecto
 ```
 
-## Tecnologías
-
-- Python 3 y Django 6.1 (patrón Modelo-Vista-Template).
-- SQLite como base de datos.
-- Materialize CSS para la interfaz.
-- Web App Manifest y Service Worker para la aplicación instalable.
-
-## Limitaciones conocidas
-
-- Los días hábiles se cuentan de lunes a viernes, sin considerar feriados.
-- El saldo de vacaciones se ingresa manualmente; no se calcula a partir de la fecha de ingreso.
-- Si se elimina desde el panel una solicitud de vacaciones ya aprobada, los días no se devuelven al saldo.
-- La jefatura trabaja desde el panel de administración de Django; aún no tiene pantallas propias en el sitio.
-- La aplicación funciona en un servidor local; todavía no está publicada en internet.
-
-## Mockups
-
-Diseño de la aplicación móvil del trabajador, del panel web de la jefatura y de la integración entre ambos, elaborado con Claude Design: [docs/mockups_gesturno.pdf](docs/mockups_gesturno.pdf)
+**Tecnologías:** Python y Django (sistema), SQLite (base de datos), Materialize (diseño de las pantallas), React (maqueta) y PWA (instalación como aplicación).
 
 ## Autores
 
