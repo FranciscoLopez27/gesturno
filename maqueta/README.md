@@ -1,83 +1,95 @@
-# GesTurno
+# GesTurno: maqueta interactiva
 
-App web para revisar turnos y pedir días libres y vacaciones. Se puede usar desde el computador o instalarla en el celular.
+Esta carpeta tiene la **maqueta interactiva** de GesTurno: los mockups de la aplicación convertidos en pantallas que se pueden recorrer y usar desde el computador o el celular.
 
-Este es el mockup funcional del ramo **Taller de Desarrollo Web y Móvil (APTC106)**. Todavía no tiene backend: usa datos de ejemplo y todo se guarda en memoria mientras la página está abierta.
+Sirve para mostrar cómo se verá y cómo se usará GesTurno, tanto para el **trabajador** (en el celular) como para la **jefatura** (en el computador y en el celular). Todavía no se conecta a una base de datos: trabaja con datos de ejemplo.
 
-## Integrantes
+> El sistema real (hecho en Django) está en la carpeta principal del repositorio. Ver el [README principal](../README.md).
 
-- Sandro Pizarro
-- Francisco López
+## Probarla sin instalar nada
 
-## Enlaces
+La maqueta está publicada en internet:
 
-- Repositorio: https://github.com/SandroEsteban/gesturno-app
-- App publicada: https://gesturno-app.vercel.app
+**https://gesturno-app.vercel.app**
 
-## Qué usamos
+Se puede abrir desde cualquier navegador. En el celular también se puede **instalar como aplicación**:
 
-- React + Vite
-- React Router (navegación entre pantallas)
-- vite-plugin-pwa (para instalarla en el celular y verla sin conexión)
-- CSS simple, fuente Roboto e íconos de Lucide
+- **Android (Chrome):** menú ⋮ → *Instalar aplicación*.
+- **iPhone (Safari):** botón *Compartir* → *Agregar a inicio*.
 
-## Cómo correrlo en tu computador
+Una vez instalada, se pueden seguir viendo los turnos aunque no haya internet.
 
-Necesitas tener Node.js instalado.
+## Cómo usarla
+
+1. En la pantalla de inicio de sesión no hay que escribir usuario ni contraseña: basta con elegir **Trabajador** o **Jefatura** y presionar *Ingresar*.
+2. Para ver cómo se conectan los dos roles:
+   - Entra como **Jefatura** y aprueba (o rechaza) una solicitud pendiente.
+   - Cierra sesión y entra como **Trabajador**.
+   - La solicitud aparece con su nuevo estado y llega una notificación.
+3. Si recargas la página, todo vuelve a los datos de ejemplo del principio.
+
+## Qué pantallas tiene
+
+**Trabajador** (en el celular se ve como una app con barra abajo; en el computador, con un menú al costado)
+
+- **Inicio:** saldo de vacaciones, turno de hoy, solicitudes pendientes y actividad reciente.
+- **Mis turnos:** la semana de trabajo, con botones para avanzar o retroceder de semana.
+- **Mis solicitudes:** lista con filtros (todas, pendientes, aprobadas y rechazadas).
+- **Detalle de una solicitud:** sus datos, el historial de cambios y la opción de cancelarla si sigue pendiente.
+- **Nueva solicitud:** formulario que avisa si las fechas están mal o si no alcanza el saldo de vacaciones.
+- **Solicitud enviada:** confirmación con el resumen.
+- **Notificaciones:** avisos de solicitudes aprobadas o rechazadas.
+- **Perfil:** datos del trabajador y cerrar sesión.
+- **Instalar app:** pasos para iPhone y Android.
+- **Sin conexión:** si no hay internet aparece un aviso y no se pueden crear solicitudes nuevas.
+
+**Jefatura en el computador**
+
+- **Planificación de turnos:** la semana de todo el equipo, con una fila que cuenta cuántas personas hay por turno. Si hay menos de 2, se marca en rojo.
+- **Aprobación de solicitudes:** permite aprobar, rechazar o asignar un reemplazo.
+
+**Jefatura en el celular**
+
+- **Bandeja:** solicitudes por revisar.
+- **Revisar solicitud:** asignar reemplazo, aprobar o rechazar.
+- **Cobertura de hoy:** quién está en cada turno (solo para consultar).
+
+## Lo que todavía no funciona (es solo maqueta)
+
+- No hay usuarios ni contraseñas reales.
+- No hay base de datos: los cambios se pierden al recargar la página.
+- Las notificaciones aparecen solo dentro de la app; aún no llegan al teléfono como notificación real.
+- Algunos botones solo se muestran, sin función: Generar rotación, Equipo, Reportes, Historial de cambios, Mis datos, Ayuda y ¿Olvidaste tu contraseña?
+- El documento adjunto de una solicitud no se sube; solo se muestra su nombre.
+- La planificación tiene datos de una sola semana.
+
+## Ejecutarla en tu computador (opcional)
+
+Solo es necesario si quieres modificarla. Necesitas tener instalado [Node.js](https://nodejs.org/) (versión 20 o superior).
 
 ```bash
-git clone https://github.com/SandroEsteban/gesturno-app.git
-cd gesturno-app
+git clone https://github.com/FranciscoLopez27/gesturno.git
+cd gesturno/maqueta
 npm install
 npm run dev
 ```
 
-Después abre la dirección que aparece en la terminal (normalmente http://localhost:5173).
+Luego abre en el navegador la dirección que aparece en la terminal (normalmente http://localhost:5173).
 
-Para probar la versión final (con la PWA activa):
+Para probar la versión final, con la instalación y el modo sin conexión activos:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Cómo probarlo
+## Con qué se hizo
 
-En el login no hay usuarios reales. Eliges **Trabajador** o **Jefatura** y presionas *Ingresar*.
+- **React**, una herramienta para construir pantallas web, junto con **Vite** para ejecutarla.
+- **PWA** (aplicación web progresiva): lo que permite instalarla en el celular y usarla sin conexión.
+- Íconos de **Lucide** y fuente **Roboto**.
 
-Para ver la conexión entre los dos roles: entra como Jefatura, aprueba una solicitud, cierra sesión y entra como Trabajador. La solicitud aparece como "Aprobada" y te llega una notificación. Si recargas la página, los datos vuelven a como estaban al principio.
+## Integrantes
 
-## Qué hace cada pantalla
-
-**Login**
-- Elegir el rol de demostración (Trabajador o Jefatura) y entrar.
-
-**Trabajador** (responsivo: en el celular se ve como app con barra abajo; en el computador ocupa toda la pantalla con un menú lateral)
-- Inicio: saldo de vacaciones, turno de hoy, solicitudes pendientes y actividad reciente.
-- Mis turnos: calendario de la semana, con botones para pasar a la semana siguiente o volver a la anterior.
-- Mis solicitudes: lista con filtros (Todas, Pendientes, Aprobadas, Rechazadas).
-- Detalle de solicitud: datos de la solicitud, historial de cambios y opción de cancelarla si está pendiente.
-- Nueva solicitud: formulario que revisa las fechas (formato, fecha de término anterior a la de inicio, saldo de vacaciones). Tiene un botón para ver un ejemplo de error.
-- Solicitud enviada: confirmación con el resumen de lo que se envió.
-- Notificaciones: marcar todas como leídas o tocar una para marcarla.
-- Perfil: datos del trabajador, saldo de vacaciones y cerrar sesión.
-- Instalar app: pasos para iPhone y para Android, en pestañas.
-- Sin conexión: si no hay internet aparece un aviso y no se puede crear una solicitud nueva.
-
-**Jefatura en computador** (pantallas de 1024 px o más)
-- Planificación de turnos: tabla semanal del equipo con una fila de cobertura calculada. Si un turno tiene menos de 2 personas, se marca en rojo y aparece una alerta. Botón para publicar los cambios.
-- Aprobación de solicitudes: lista con filtros y detalle. Se puede aprobar, rechazar o asignar un reemplazo cuando la solicitud afecta la cobertura.
-
-**Jefatura en celular**
-- Solicitudes: resumen de pendientes y lista por revisar.
-- Revisar solicitud: asignar reemplazo, aprobar o rechazar.
-- Cobertura de hoy: quién está en cada turno y las próximas alertas (solo para consultar).
-
-## Lo que todavía es maqueta
-
-- No hay usuarios ni contraseñas reales.
-- No hay base de datos: al recargar la página se pierden los cambios.
-- Las notificaciones aparecen solo dentro de la app (no son notificaciones push reales).
-- Botones sin función por ahora: Generar rotación, Equipo, Reportes, Historial de cambios, Mis datos, Ayuda y ¿Olvidaste tu contraseña?
-- El documento adjunto no se sube a ningún lado, solo se muestra su nombre.
-- La planificación tiene datos de una sola semana.
+- Francisco López
+- Sandro Pizarro
