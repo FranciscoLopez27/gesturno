@@ -1,0 +1,218 @@
+{
+  "trabajador": {
+    "id": "MG",
+    "nombre": "María González",
+    "primerNombre": "María",
+    "cargo": "TENS",
+    "area": "Urgencias",
+    "lugar": "Hospital San José",
+    "saldoVacaciones": 6,
+    "vacacionesAnuales": 15
+  },
+  "jefatura": {
+    "iniciales": "CR",
+    "nombre": "Carolina Rojas",
+    "cargo": "Jefa de Urgencias"
+  },
+  "minimoPorTurno": 2,
+  "tiposTurno": {
+    "M": { "nombre": "Mañana", "horas": "08:00–16:00", "corto": "08–16" },
+    "T": { "nombre": "Tarde", "horas": "14:00–22:00", "corto": "14–22" },
+    "N": { "nombre": "Noche", "horas": "22:00–06:00", "corto": "22–06" },
+    "D": { "nombre": "Descanso", "horas": "Día libre", "corto": "" },
+    "V": { "nombre": "Vacaciones", "horas": "", "corto": "" }
+  },
+  "semanas": [
+    {
+      "rango": "30 nov – 6 dic",
+      "etiqueta": "Semana 49 · 2026",
+      "dias": [
+        { "dow": "LUN", "dia": "30", "mes": "NOV", "nombre": "lunes 30/11" },
+        { "dow": "MAR", "dia": "01", "mes": "DIC", "nombre": "martes 01/12" },
+        { "dow": "MIÉ", "dia": "02", "mes": "DIC", "nombre": "miércoles 02/12" },
+        { "dow": "JUE", "dia": "03", "mes": "DIC", "nombre": "jueves 03/12" },
+        { "dow": "VIE", "dia": "04", "mes": "DIC", "nombre": "viernes 04/12" },
+        { "dow": "SÁB", "dia": "05", "mes": "DIC", "nombre": "sábado 05/12" },
+        { "dow": "DOM", "dia": "06", "mes": "DIC", "nombre": "domingo 06/12" }
+      ],
+      "notas": { "1": "Reemplazo de compañero", "4": "Día administrativo solicitado" }
+    },
+    {
+      "rango": "7 – 13 dic",
+      "etiqueta": "Semana 50 · 2026",
+      "dias": [
+        { "dow": "LUN", "dia": "07", "mes": "DIC", "nombre": "lunes 07/12" },
+        { "dow": "MAR", "dia": "08", "mes": "DIC", "nombre": "martes 08/12" },
+        { "dow": "MIÉ", "dia": "09", "mes": "DIC", "nombre": "miércoles 09/12" },
+        { "dow": "JUE", "dia": "10", "mes": "DIC", "nombre": "jueves 10/12" },
+        { "dow": "VIE", "dia": "11", "mes": "DIC", "nombre": "viernes 11/12" },
+        { "dow": "SÁB", "dia": "12", "mes": "DIC", "nombre": "sábado 12/12" },
+        { "dow": "DOM", "dia": "13", "mes": "DIC", "nombre": "domingo 13/12" }
+      ],
+      "notas": {},
+      "solicitudVacaciones": "2026-0148"
+    }
+  ],
+  "equipo": [
+    { "id": "MG", "nombre": "María González", "cargo": "TENS", "turnos": ["MTDNNDM", "VVVVVDT"] },
+    { "id": "PS", "nombre": "Pedro Soto", "cargo": "TENS", "turnos": ["NNDMMTT"] },
+    { "id": "JM", "nombre": "Javiera Muñoz", "cargo": "TENS", "turnos": ["TDMMTNN"] },
+    { "id": "LH", "nombre": "Luis Herrera", "cargo": "TENS", "turnos": ["MMNDDMT"] },
+    { "id": "CR", "nombre": "Camila Reyes", "cargo": "Enfermera", "turnos": ["DMTTNND"] },
+    { "id": "DF", "nombre": "Diego Fuentes", "cargo": "Enfermero", "turnos": ["NTTTMMD"] },
+    { "id": "VT", "nombre": "Valentina Torres", "cargo": "TENS", "turnos": ["TMMNDDN"] },
+    { "id": "AN", "nombre": "Andrés Navarro", "cargo": "TENS", "turnos": ["DNMMTTM"] }
+  ],
+  "solicitudes": [
+    {
+      "id": "2026-0148",
+      "trabajadorId": "MG",
+      "nombre": "María González",
+      "cargo": "TENS",
+      "tipo": "Vacaciones",
+      "estado": "Pendiente",
+      "desde": "07/12/2026",
+      "hasta": "11/12/2026",
+      "desdeLargo": "lun 07/12/2026",
+      "hastaLargo": "vie 11/12/2026",
+      "duracion": "5 días hábiles",
+      "saldo": "6 días",
+      "saldoSiAprueba": "1 día",
+      "canal": "App móvil",
+      "enviada": "27/11",
+      "comentario": "Viaje familiar programado.",
+      "alerta": "Si apruebas, el turno mañana del lunes 07/12 queda con 1 de 2 personas.",
+      "reemplazo": { "nombre": "Javiera Muñoz", "turno": "mañana del 07/12" },
+      "historial": [
+        { "titulo": "Solicitud creada", "detalle": "María González · desde la app móvil", "fecha": "27/11/2026 · 10:14" },
+        { "titulo": "Notificada a la jefatura", "detalle": "Sistema GesTurno", "fecha": "27/11/2026 · 10:15" },
+        { "titulo": "En revisión por jefatura", "detalle": "Carolina Rojas · Jefa de Urgencias", "fecha": "28/11/2026 · 08:30" }
+      ]
+    },
+    {
+      "id": "2026-0141",
+      "trabajadorId": "MG",
+      "nombre": "María González",
+      "cargo": "TENS",
+      "tipo": "Día administrativo",
+      "estado": "Pendiente",
+      "desde": "04/12/2026",
+      "hasta": "04/12/2026",
+      "desdeLargo": "vie 04/12/2026",
+      "hastaLargo": "vie 04/12/2026",
+      "duracion": "1 día hábil",
+      "saldo": "3 días adm.",
+      "saldoSiAprueba": "2 días adm.",
+      "canal": "App móvil",
+      "enviada": "25/11",
+      "comentario": "Trámite personal.",
+      "alerta": "Si apruebas, el turno noche del viernes 04/12 queda con 1 de 2 personas.",
+      "reemplazo": { "nombre": "Luis Herrera", "turno": "noche del 04/12" },
+      "historial": [
+        { "titulo": "Solicitud creada", "detalle": "María González · desde la app móvil", "fecha": "25/11/2026 · 11:34" },
+        { "titulo": "Notificada a la jefatura", "detalle": "Sistema GesTurno", "fecha": "25/11/2026 · 11:34" }
+      ]
+    },
+    {
+      "id": "2026-0150",
+      "trabajadorId": "LH",
+      "nombre": "Luis Herrera",
+      "cargo": "TENS",
+      "tipo": "Cambio de turno",
+      "estado": "Pendiente",
+      "desde": "03/12/2026",
+      "hasta": "03/12/2026",
+      "desdeLargo": "jue 03/12/2026",
+      "hastaLargo": "jue 03/12/2026",
+      "duracion": "Descanso → Tarde",
+      "saldo": "—",
+      "saldoSiAprueba": "—",
+      "canal": "Web",
+      "enviada": "28/11",
+      "comentario": "Puedo cubrir la tarde del jueves si necesitan apoyo.",
+      "alerta": "",
+      "reemplazo": null,
+      "historial": [
+        { "titulo": "Solicitud creada", "detalle": "Luis Herrera · desde la web", "fecha": "28/11/2026 · 09:02" }
+      ]
+    },
+    {
+      "id": "2026-0132",
+      "trabajadorId": "MG",
+      "nombre": "María González",
+      "cargo": "TENS",
+      "tipo": "Permiso médico",
+      "estado": "Aprobada",
+      "desde": "23/11/2026",
+      "hasta": "24/11/2026",
+      "desdeLargo": "lun 23/11/2026",
+      "hastaLargo": "mar 24/11/2026",
+      "duracion": "2 días hábiles",
+      "saldo": "—",
+      "saldoSiAprueba": "—",
+      "canal": "App móvil",
+      "enviada": "22/11",
+      "comentario": "Adjunto licencia médica.",
+      "alerta": "",
+      "reemplazo": null,
+      "historial": [
+        { "titulo": "Solicitud creada", "detalle": "María González · desde la app móvil", "fecha": "22/11/2026 · 21:05" },
+        { "titulo": "Aprobada", "detalle": "Carolina Rojas · desde la web", "fecha": "23/11/2026 · 08:10" }
+      ]
+    },
+    {
+      "id": "2026-0117",
+      "trabajadorId": "MG",
+      "nombre": "María González",
+      "cargo": "TENS",
+      "tipo": "Vacaciones",
+      "estado": "Aprobada",
+      "desde": "09/11/2026",
+      "hasta": "13/11/2026",
+      "desdeLargo": "lun 09/11/2026",
+      "hastaLargo": "vie 13/11/2026",
+      "duracion": "5 días hábiles",
+      "saldo": "11 días",
+      "saldoSiAprueba": "6 días",
+      "canal": "Web",
+      "enviada": "20/10",
+      "comentario": "",
+      "alerta": "",
+      "reemplazo": null,
+      "historial": [
+        { "titulo": "Solicitud creada", "detalle": "María González · desde la web", "fecha": "20/10/2026 · 15:40" },
+        { "titulo": "Aprobada", "detalle": "Carolina Rojas · desde la app móvil", "fecha": "21/10/2026 · 09:12" }
+      ]
+    },
+    {
+      "id": "2026-0109",
+      "trabajadorId": "MG",
+      "nombre": "María González",
+      "cargo": "TENS",
+      "tipo": "Día administrativo",
+      "estado": "Rechazada",
+      "desde": "02/11/2026",
+      "hasta": "02/11/2026",
+      "desdeLargo": "lun 02/11/2026",
+      "hastaLargo": "lun 02/11/2026",
+      "duracion": "1 día hábil",
+      "saldo": "3 días adm.",
+      "saldoSiAprueba": "2 días adm.",
+      "canal": "App móvil",
+      "enviada": "28/10",
+      "comentario": "",
+      "alerta": "",
+      "reemplazo": null,
+      "historial": [
+        { "titulo": "Solicitud creada", "detalle": "María González · desde la app móvil", "fecha": "28/10/2026 · 18:20" },
+        { "titulo": "Rechazada", "detalle": "Carolina Rojas · turno sin cobertura", "fecha": "29/10/2026 · 10:05" }
+      ]
+    }
+  ],
+  "notificaciones": [
+    { "id": 1, "icono": "check", "titulo": "Tu solicitud de vacaciones fue aprobada", "texto": "Vacaciones del 09/11 al 13/11.", "hora": "Hoy · 09:42", "leida": false },
+    { "id": 2, "icono": "cal", "titulo": "Se publicaron tus turnos de diciembre", "texto": "Revisa tu calendario para conocer la nueva programación.", "hora": "Ayer · 16:15", "leida": false },
+    { "id": 3, "icono": "moon", "titulo": "Recordatorio: mañana tienes turno de noche", "texto": "Tu turno comienza a las 22:00 y termina a las 06:00.", "hora": "26/11/2026 · 20:00", "leida": false },
+    { "id": 4, "icono": "doc", "titulo": "Solicitud recibida", "texto": "Tu solicitud de día administrativo está en revisión.", "hora": "25/11/2026 · 11:34", "leida": true }
+  ]
+}

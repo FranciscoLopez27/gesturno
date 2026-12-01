@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#00705E"/>
+  <rect x="136" y="152" width="240" height="208" rx="40" fill="none" stroke="#FFFFFF" stroke-width="24"/>
+  <text x="256" y="300" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="700" fill="#FFFFFF">GT</text>
+</svg>
