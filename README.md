@@ -121,7 +121,7 @@ Para apagarla, presiona `Ctrl + C` en la terminal.
 
 Una instalación nueva parte vacía. Entra al panel de la jefatura (http://127.0.0.1:8000/admin/) con el usuario del paso 5 y crea:
 
-1. **Un usuario trabajador**, por ejemplo `maria.gonzalez` (María González).
+1. **Un usuario trabajador**, por ejemplo `maria.gonzales`.
 2. **Los tipos de solicitud**, por ejemplo:
 
    | Nombre | Días máximos | Requiere respaldo | Descuenta saldo |
