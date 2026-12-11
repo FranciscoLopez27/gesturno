@@ -113,3 +113,22 @@ def solicitudes(request):
         return error
     return Response(SolicitudSerializer(solicitud).data, status=status.HTTP_201_CREATED)
 
+@api_view(['DELETE'])
+def cancelar(request, pk):
+    solicitud = get_object_or_404(Solicitud, pk=pk, trabajador=request.user, estado='pendiente')
+    solicitud.delete()
+    return Response(status=status.HTTP_204_NO_CONTENT)
+
+@api_view(['POST'])
+def decidir(request, pk):
+    if not es_jefatura(request.user):
+        return Response({'detalle': 'Solo la jefatura puede aprobar o rechazar.'}, status=status.HTTP_403_FORBIDDEN)
+    estado = request.data.get('estado')
+    if estado not in ('aprobada', 'rechaza'):
+        return Response({'detalle': 'El estado debe ser "aprobada" o "rechazada".'}, status=status.HTTP_400_BAD_REQUEST)
+    solicitud = get_object_or_404(Solicitud, pk=pk)
+    solicitud.estado = estado
+    error = guardar_validando(solicitud)
+    if error:
+        return error
+    return Response(SolicitudSerializer(solicitud).data)
