@@ -19,6 +19,7 @@ from django.contrib import admin
 
 urlpatterns = [
     re_path(r'^admin/', admin.site.urls),
+    re_path(r'^api/', include('apps.solicitudes.api_urls')),
     # registrar urls de nuestra aplicacion movies
     re_path(r'^', include('apps.solicitudes.urls'))
 ]
