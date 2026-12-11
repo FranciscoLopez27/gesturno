@@ -20,7 +20,7 @@ def nombre_de(usuario):
     return usuario.get_full_name() or usuario.username
 
 # Serializadores que convierten a JSON y al revés
-class TipoSerializer(serializers.ModelsSerializer):
+class TipoSerializer(serializers.ModelSerializer):
     class Meta:
         model = TipoSolicitud
         fields = ['id', 'nombre', 'dias_maximos', 'requiere_respaldo', 'descuenta_saldo']

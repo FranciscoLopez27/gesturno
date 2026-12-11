@@ -3,7 +3,7 @@ from . import api
 
 urlpatterns = [
     path('login/', api.login),
-    path('resumen/', api.resumen),
+    path('resumen/', api.resume),
     path('turnos/', api.turnos),
     path('tipos/', api.tipos),
     path('solicitudes/', api.solicitudes),
