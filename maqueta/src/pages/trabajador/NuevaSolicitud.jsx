@@ -6,15 +6,22 @@ import { useNavigate } from 'react-router-dom'
 import { CircleAlert, Info, Paperclip, WifiOff } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
 import useOnline from '../../hooks/useOnline'
-import { leerFecha, diasHabiles, aISO, textoDeFecha } from '../../data/utilidades'
+import { diasHabiles, fechaDesdeISO } from '../../data/utilidades'
 import Encabezado from '../../components/Encabezado'
 import BarraNav from '../../components/BarraNav'
+
+// Fecha de JavaScript -> "2026-12-14" (el formato del calendario y de la API)
+function isoDe(fecha) {
+  const dosDigitos = (n) => String(n).padStart(2, '0')
+  return fecha.getFullYear() + '-' + dosDigitos(fecha.getMonth() + 1) + '-' + dosDigitos(fecha.getDate())
+}
+const hoy = isoDe(new Date())
 
 // Mañana, como fecha sugerida para empezar
 function manana() {
   const fecha = new Date()
   fecha.setDate(fecha.getDate() + 1)
-  return textoDeFecha(fecha)
+  return isoDe(fecha)
 }
 
 function NuevaSolicitud() {
@@ -38,12 +45,12 @@ function NuevaSolicitud() {
   const tipo = tipos.find((t) => String(t.id) === tipoId)
 
   // ---- Validación en la app (las mismas reglas las revisa el servidor) ----
-  const inicio = leerFecha(desde)
-  const fin = leerFecha(hasta)
+  const inicio = desde ? fechaDesdeISO(desde) : null
+  const fin = hasta ? fechaDesdeISO(hasta) : null
   let error = null
   let dias = 0
   if (!inicio || !fin) {
-    error = { titulo: 'Fecha no válida', texto: 'Escribe las fechas con el formato dd/mm/aaaa.' }
+    error = { titulo: 'Faltan fechas', texto: 'Elige la fecha de inicio y la de término.' }
   } else if (fin < inicio) {
     error = { titulo: 'Fechas al revés', texto: 'La fecha de término no puede ser anterior a la de inicio.' }
   } else {
@@ -57,6 +64,12 @@ function NuevaSolicitud() {
   // El documento de respaldo todavía se sube solo desde la web
   const requiereRespaldo = tipo && tipo.requiere_respaldo
 
+  // Si la nueva fecha de inicio queda después del término, el término se mueve al mismo día
+  function cambiarInicio(valor) {
+    setDesde(valor)
+    if (hasta && valor > hasta) setHasta(valor)
+  }
+
   async function enviar(e) {
     e.preventDefault()
     if (error || !online || !tipo || requiereRespaldo) return
@@ -65,8 +78,8 @@ function NuevaSolicitud() {
     try {
       const nueva = await crearSolicitud({
         tipoId: tipo.id,
-        fechaInicio: aISO(desde),
-        fechaTermino: aISO(hasta),
+        fechaInicio: desde,
+        fechaTermino: hasta,
         comentario,
       })
       navigate('/enviada', { state: { id: nueva.id } })
@@ -100,11 +113,11 @@ function NuevaSolicitud() {
         <div className="dos-columnas">
           <div className="campo">
             <label htmlFor="inicio">Fecha de inicio</label>
-            <input id="inicio" inputMode="numeric" placeholder="dd/mm/aaaa" value={desde} onChange={(e) => setDesde(e.target.value)} />
+            <input id="inicio" type="date" min={hoy} value={desde} onChange={(e) => cambiarInicio(e.target.value)} />
           </div>
           <div className="campo">
             <label htmlFor="termino">Fecha de término</label>
-            <input id="termino" inputMode="numeric" placeholder="dd/mm/aaaa" value={hasta} onChange={(e) => setHasta(e.target.value)}
+            <input id="termino" type="date" min={desde || hoy} value={hasta} onChange={(e) => setHasta(e.target.value)}
               className={error ? 'con-error' : ''} aria-invalid={!!error} aria-describedby="mensaje-fechas" />
           </div>
         </div>
