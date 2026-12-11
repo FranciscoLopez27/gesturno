@@ -46,3 +46,70 @@ class SolicitudSerializer(serializers.ModelSerializer):
 
     def get_trabajador_nombre(self, obj):
         return nombre_de(obj.trabajador)
+
+def guardar_validando(solicitud):
+    """Aplica las reglas de negocio del modelo (clean) antes de guardar.
+    Devuelve None si todo está bien, o una Response con los errores."""
+
+    try:
+        solicitud.full_clean()
+    except  DjangoValidationError as error:
+        return Response(error.message_dict, status=status.HTTP_400_BAD_REQUEST)
+    solicitud.save()
+    return None
+
+# Vista de la api
+
+@api_view(['POST'])
+@permission_classes([AllowAny])
+def login(request):
+    usuario = authenticate(username=request.data.get('username'), password=request.data.get('password'))
+    if usuario is None:
+        return Response({'detalle': 'Usuario o contraseña incorrecta.'}, status=status.HTTP_400_BAD_REQUEST)
+    token, _ = Token.objects.get_or_create(user=usuario)
+    return Response({
+        'token': token.key,
+        'usuario': usuario.username,
+        'nombre': nombre_de(usuario),
+        'rol': 'jefatura' if es_jefatura(usuario) else 'trabajador',
+    })
+
+@api_view(['GET'])
+def resume(request):
+    hoy = timezone.localdate()
+    perfil = Perfil.objects.filter(usuario=request.user).first()
+    proximo = Turno.objects.filter(trabajador=request.user, fecha__gte=hoy).first()
+    return Response({
+        'nombre': nombre_de(request.user),
+        'saldo_vacaciones': perfil.dias_vacaciones if perfil else 0,
+        'proximo_turno': TurnoSerializer(proximo).data if proximo else None,
+        'pendientes': Solicitud.objects.filter(trabajador=request.user, estado='pendiente').count(),
+    })
+
+@api_view(['GET'])
+def turnos(request):
+    lista = Turno.objects.filter(trabajador=request.user, fecha__gte=timezone.localdate())
+    return Response(TurnoSerializer(lista, many=True).data)
+
+@api_view(['GET'])
+def tipos(request):
+    return Response(TipoSerializer(TipoSolicitud.objects.all(), many=True).data)
+
+@api_view(['GET', 'POST'])
+def solicitudes(request):
+    if request.method == 'GET':
+        if es_jefatura(request.user):
+            lista = Solicitud.objects.select_related('tipo', 'trabajador').all()
+        else:
+            lista = Solicitud.objects.select_related('tipo', 'trabajador').filter(trabajador=request.user)
+        return Response(SolicitudSerializer(lista, many=True).data)
+
+    # El trabajador crea una solicitud propia
+    serializer = SolicitudSerializer(data=request.data)
+    serializer.is_valid(raise_exception=True)
+    solicitud = Solicitud(trabajador=request.user, **serializer.validated_data)
+    error = guardar_validando(solicitud)
+    if error:
+        return error
+    return Response(SolicitudSerializer(solicitud).data, status=status.HTTP_201_CREATED)
+
