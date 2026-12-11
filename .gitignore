@@ -6,3 +6,4 @@ media/
 .vscode/
 .env
 staticfiles/
+datos_demo.json

@@ -34,9 +34,11 @@ class TurnoSerializer(serializers.ModelSerializer):
 
 class SolicitudSerializer(serializers.ModelSerializer):
     tipo_nombre = serializers.CharField(source='tipo.nombre', read_only=True)
+    tipo_descuenta = serializers.BooleanField(source='tipo.descuenta_saldo', read_only=True)
     estado_texto = serializers.CharField(source='get_estado_display', read_only=True)
     dias_habiles = serializers.IntegerField(read_only=True)
     trabajador_nombre = serializers.SerializerMethodField()
+    saldo_trabajador = serializers.SerializerMethodField()
 
     class Meta:
         model  = Solicitud
@@ -46,6 +48,10 @@ class SolicitudSerializer(serializers.ModelSerializer):
 
     def get_trabajador_nombre(self, obj):
         return nombre_de(obj.trabajador)
+
+    def get_saldo_trabajador(self, obj):
+        perfil = Perfil.objects.filter(usuario=obj.trabajador).first()
+        return perfil.dias_vacaciones if perfil else 0
 
 def guardar_validando(solicitud):
     """Aplica las reglas de negocio del modelo (clean) antes de guardar.
