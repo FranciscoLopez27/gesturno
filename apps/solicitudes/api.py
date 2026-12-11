@@ -42,9 +42,10 @@ class SolicitudSerializer(serializers.ModelSerializer):
 
     class Meta:
         model  = Solicitud
-        fields = ['id', 'tipo', 'tipo_nombre', 'fecha_inicio', 'fecha_termino', 'motivo', 'estado',
-                'estado_texto', 'dias_habiles', 'trabajador_nombre', 'creado']
-        read_only_fields = ['estado', 'creado']
+        fields = ['id', 'tipo', 'tipo_nombre', 'tipo_descuenta', 'fecha_inicio', 'fecha_termino', 'motivo',
+                'estado', 'estado_texto', 'dias_habiles', 'trabajador_nombre', 'saldo_trabajador',
+                'creado', 'actualizado']
+        read_only_fields = ['estado', 'creado', 'actualizado']
 
     def get_trabajador_nombre(self, obj):
         return nombre_de(obj.trabajador)

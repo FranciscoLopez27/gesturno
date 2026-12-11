@@ -7,16 +7,21 @@ import Encabezado from '../../components/Encabezado'
 import BarraNav from '../../components/BarraNav'
 import AvisoSinConexion from '../../components/AvisoSinConexion'
 import IconoNotificacion from '../../components/IconoNotificacion'
+import { fechaDesdeISO, hora } from '../../data/utilidades'
 
 function Inicio() {
-  const { datos, solicitudes, notificaciones } = useApp()
+  const { datos, solicitudes, notificaciones, resumen } = useApp()
   const online = useOnline()
   const navigate = useNavigate()
   const yo = datos.trabajador
 
-  // Turno de hoy: primer día de la semana 49 de María
-  const turnoHoy = datos.tiposTurno[datos.equipo[0].turnos[0][0]]
-  const pendientes = solicitudes.filter((s) => s.trabajadorId === yo.id && s.estado === 'Pendiente').length
+  // Próximo turno y pendientes: vienen del resumen de la API
+  const proximo = resumen ? resumen.proximo_turno : null
+  const pendientes = resumen ? resumen.pendientes : solicitudes.filter((s) => s.estado === 'Pendiente').length
+  const fechaProximo = proximo
+    ? fechaDesdeISO(proximo.fecha).toLocaleDateString('es-CL', { weekday: 'long', day: '2-digit', month: '2-digit' })
+    : ''
+  const hoy = new Date().toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' }).toUpperCase()
 
   return (
     <div className="movil trabajador">
@@ -25,7 +30,7 @@ function Inicio() {
 
       <main className="contenido con-boton">
         <div style={{ marginBottom: 6 }}>
-          <p className="etiqueta-seccion">LUNES, 30 DE NOVIEMBRE</p>
+          <p className="etiqueta-seccion">{hoy}</p>
           <h2 style={{ fontSize: 26, fontWeight: 500, marginTop: 4 }}>Hola, {yo.primerNombre}</h2>
         </div>
 
@@ -42,8 +47,10 @@ function Inicio() {
         <Link to="/turnos" className="tarjeta tarjeta-enlace">
           <span className="icono-cuadro" style={{ background: '#FFEBDD', color: '#C2410C' }}><Sun size={22} /></span>
           <span className="columna">
-            <span className="texto-chico">Tu turno de hoy · lunes 30/11</span>
-            <span className="texto-fuerte">Turno {turnoHoy.nombre.toLowerCase()} · {turnoHoy.horas}</span>
+            <span className="texto-chico">{proximo ? 'Próximo turno · ' + fechaProximo : 'Próximo turno'}</span>
+            <span className="texto-fuerte">
+              {proximo ? proximo.jornada_texto + ' · ' + hora(proximo.hora_inicio) + '–' + hora(proximo.hora_termino) : 'Sin turnos asignados'}
+            </span>
           </span>
           <ChevronRight size={20} />
         </Link>

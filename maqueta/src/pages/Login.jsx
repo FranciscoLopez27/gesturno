@@ -1,18 +1,30 @@
-// Pantalla de inicio de sesión.
-// No hay usuarios reales: se elige un rol de demostración y se entra.
+// Pantalla de inicio de sesión: usuario y contraseña reales, verificados por la API de Django.
+// Según el rol que responde el servidor, se entra como trabajador o como jefatura.
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { CircleAlert } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 
 function Login() {
-  const { setRol } = useApp()
+  const { iniciarSesion } = useApp()
   const navigate = useNavigate()
-  const [rolElegido, setRolElegido] = useState('trabajador')
+  const [usuario, setUsuario] = useState('')
+  const [clave, setClave] = useState('')
+  const [error, setError] = useState('')
+  const [cargando, setCargando] = useState(false)
 
-  function ingresar(e) {
+  async function ingresar(e) {
     e.preventDefault()
-    setRol(rolElegido)
-    navigate(rolElegido === 'trabajador' ? '/inicio' : '/jefatura')
+    setError('')
+    setCargando(true)
+    try {
+      const sesion = await iniciarSesion(usuario.trim(), clave)
+      navigate(sesion.rol === 'jefatura' ? '/jefatura' : '/inicio')
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setCargando(false)
+    }
   }
 
   return (
@@ -26,34 +38,26 @@ function Login() {
       </div>
 
       <form onSubmit={ingresar} style={{ display: 'flex', flexDirection: 'column', gap: 18, marginTop: 40 }}>
+        {error && (
+          <div role="alert" className="aviso aviso-rojo">
+            <CircleAlert size={20} style={{ flexShrink: 0 }} />
+            <span>{error}</span>
+          </div>
+        )}
         <div className="campo">
           <label htmlFor="usuario">Usuario</label>
-          <input id="usuario" type="text" placeholder="maria.gonzalez" autoComplete="username" />
+          <input id="usuario" type="text" placeholder="maria.gonzales" autoComplete="username" autoCapitalize="none"
+            value={usuario} onChange={(e) => setUsuario(e.target.value)} required />
         </div>
         <div className="campo">
           <label htmlFor="clave">Contraseña</label>
-          <input id="clave" type="password" placeholder="••••••••" autoComplete="current-password" />
+          <input id="clave" type="password" placeholder="••••••••" autoComplete="current-password"
+            value={clave} onChange={(e) => setClave(e.target.value)} required />
         </div>
 
-        {/* Selector de rol solo para la demostración */}
-        <div className="campo">
-          <label>Entrar como (demostración)</label>
-          <div className="pestanas">
-            <button type="button" className={rolElegido === 'trabajador' ? 'activo' : ''} onClick={() => setRolElegido('trabajador')}>
-              Trabajador
-            </button>
-            <button type="button" className={rolElegido === 'jefatura' ? 'activo' : ''} onClick={() => setRolElegido('jefatura')}>
-              Jefatura
-            </button>
-          </div>
-        </div>
-
-        <button type="submit" className="boton" style={{ marginTop: 8, boxShadow: '0 6px 16px rgba(0,112,94,0.22)' }}>
-          Ingresar
+        <button type="submit" className="boton" disabled={cargando} style={{ marginTop: 8, boxShadow: '0 6px 16px rgba(0,112,94,0.22)' }}>
+          {cargando ? 'Ingresando…' : 'Ingresar'}
         </button>
-        <a href="#" onClick={(e) => e.preventDefault()} style={{ alignSelf: 'center', fontSize: 15, fontWeight: 700, textDecoration: 'none', padding: 12 }}>
-          ¿Olvidaste tu contraseña?
-        </a>
       </form>
 
       <p style={{ marginTop: 'auto', textAlign: 'center', fontSize: 12, color: '#5B6770' }}>

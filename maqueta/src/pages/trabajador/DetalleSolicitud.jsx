@@ -16,8 +16,8 @@ function DetalleSolicitud() {
   // Si la solicitud no existe (por ejemplo, se canceló), volvemos a la lista
   if (!s) return <Navigate to="/solicitudes" />
 
-  function cancelar() {
-    cancelarSolicitud(s.id)
+  async function cancelar() {
+    await cancelarSolicitud(s.id)
     navigate('/solicitudes')
   }
 

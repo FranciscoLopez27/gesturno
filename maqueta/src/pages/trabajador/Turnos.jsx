@@ -1,27 +1,20 @@
-// Mis turnos: calendario semanal con botones para cambiar de semana
-import { useState } from 'react'
-import { ChevronLeft, ChevronRight, Sun, Sunset, Moon, Coffee, TreePalm } from 'lucide-react'
+// Mis turnos: los próximos turnos del trabajador, tal como los asignó la jefatura en el sistema.
+// Se guardan en el teléfono, así que se pueden consultar sin conexión.
+import { Sun, Sunset, Moon } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
 import useOnline from '../../hooks/useOnline'
+import { fechaDesdeISO, hora } from '../../data/utilidades'
 import Encabezado from '../../components/Encabezado'
 import BarraNav from '../../components/BarraNav'
 import AvisoSinConexion from '../../components/AvisoSinConexion'
 
-const iconos = { M: Sun, T: Sunset, N: Moon, D: Coffee, V: TreePalm }
+// Ícono según la jornada que viene de la API ("manana", "tarde" o "noche")
+const iconos = { manana: Sun, tarde: Sunset, noche: Moon }
 
 function Turnos() {
-  const { datos, solicitudes } = useApp()
+  const { turnos } = useApp()
   const online = useOnline()
-  const [semana, setSemana] = useState(0)
-
-  const info = datos.semanas[semana]
-  const misTurnos = datos.equipo[0].turnos[semana] // María es la primera del equipo
-
-  // Las vacaciones muestran el estado de la solicitud (cambia si la jefatura la aprueba)
-  const vacaciones = solicitudes.find((s) => s.id === info.solicitudVacaciones)
-  let textoVacaciones = 'Solicitud en revisión'
-  if (vacaciones && vacaciones.estado === 'Aprobada') textoVacaciones = 'Vacaciones aprobadas'
-  if (vacaciones && vacaciones.estado === 'Rechazada') textoVacaciones = 'Solicitud rechazada'
+  const hoy = new Date().toDateString()
 
   return (
     <div className="movil trabajador">
@@ -29,50 +22,43 @@ function Turnos() {
       {!online && <AvisoSinConexion />}
 
       <main className="contenido" style={{ gap: 10, paddingTop: 16 }}>
-        <div className="tarjeta semana-nav">
-          <button aria-label="Semana anterior" onClick={() => setSemana(semana - 1)} disabled={semana === 0}>
-            <ChevronLeft size={22} />
-          </button>
-          <div style={{ textAlign: 'center' }}>
-            <div style={{ fontSize: 16, fontWeight: 700 }}>{info.rango}</div>
-            <div className="texto-gris">{info.etiqueta}</div>
-          </div>
-          <button aria-label="Semana siguiente" onClick={() => setSemana(semana + 1)} disabled={semana === datos.semanas.length - 1}>
-            <ChevronRight size={22} />
-          </button>
+        <div className="grilla">
+          {turnos.map((t) => {
+            const fecha = fechaDesdeISO(t.fecha)
+            const Icono = iconos[t.jornada] || Sun
+            const esHoy = fecha.toDateString() === hoy
+            const dow = fecha.toLocaleDateString('es-CL', { weekday: 'short' }).replace('.', '').toUpperCase()
+            const mes = fecha.toLocaleDateString('es-CL', { month: 'short' }).replace('.', '').toUpperCase()
+            return (
+              <div key={t.id} className={'dia' + (esHoy ? ' hoy' : '')}>
+                <div className="dia-fecha">
+                  <strong>{dow}</strong>
+                  <b>{String(fecha.getDate()).padStart(2, '0')}</b>
+                  {mes}
+                </div>
+                <div className="dia-turno">
+                  <Icono size={22} color="#00705E" />
+                  <div className="columna" style={{ gap: 3 }}>
+                    <span style={{ fontSize: 16, fontWeight: 700 }}>{t.jornada_texto}</span>
+                    <span style={{ fontSize: 14, color: '#4A5A5E' }}>{hora(t.hora_inicio)} – {hora(t.hora_termino)}</span>
+                    {t.observacion && <span className="nota">{t.observacion}</span>}
+                  </div>
+                </div>
+                {esHoy && <span className="marca-hoy">HOY</span>}
+              </div>
+            )
+          })}
         </div>
 
-        <div className="grilla">
-        {info.dias.map((dia, i) => {
-          const letra = misTurnos[i]
-          const turno = datos.tiposTurno[letra]
-          const Icono = iconos[letra]
-          const esHoy = semana === 0 && i === 0
-          const nota = info.notas[i]
-          return (
-            <div key={i} className={'dia' + (esHoy ? ' hoy' : '')}>
-              <div className="dia-fecha">
-                <strong>{dia.dow}</strong>
-                <b>{dia.dia}</b>
-                {dia.mes}
-              </div>
-              <div className="dia-turno">
-                <Icono size={22} color="#00705E" />
-                <div className="columna" style={{ gap: 3 }}>
-                  <span style={{ fontSize: 16, fontWeight: 700 }}>{turno.nombre}</span>
-                  <span style={{ fontSize: 14, color: '#4A5A5E' }}>{letra === 'V' ? textoVacaciones : turno.horas}</span>
-                  {nota && <span className="nota">{nota}</span>}
-                </div>
-              </div>
-              {esHoy && <span className="marca-hoy">HOY</span>}
-            </div>
-          )
-        })}
-        </div>
+        {turnos.length === 0 && (
+          <p className="texto-gris" style={{ marginTop: 40, textAlign: 'center', fontSize: 14 }}>
+            No tienes turnos asignados desde hoy en adelante.
+          </p>
+        )}
 
         {!online && (
           <div className="aviso aviso-punteado" style={{ marginTop: 6 }}>
-            Sin conexión solo puedes consultar tus turnos. Para enviar solicitudes o ver cambios nuevos, conéctate a internet.
+            Sin conexión solo puedes consultar los turnos guardados. Para enviar solicitudes o ver cambios nuevos, conéctate a internet.
           </div>
         )}
       </main>

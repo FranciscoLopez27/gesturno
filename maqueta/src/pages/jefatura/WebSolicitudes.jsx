@@ -16,7 +16,8 @@ function WebSolicitudes() {
   const lista = solicitudes.filter((s) => filtros[filtro] === null || s.estado === filtros[filtro])
   const pendientes = solicitudes.filter((s) => s.estado === 'Pendiente').length
   // La solicitud que se ve en el detalle
-  const sel = solicitudes.find((s) => s.id === seleccionada)
+  // (si todavía no se elige ninguna, se muestra la primera de la lista)
+  const sel = solicitudes.find((s) => s.id === seleccionada) || lista[0]
 
   // Al cambiar de filtro, se selecciona la primera solicitud de esa lista
   function cambiarFiltro(nombre) {

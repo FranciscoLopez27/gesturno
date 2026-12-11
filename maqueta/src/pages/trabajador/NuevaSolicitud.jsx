@@ -1,27 +1,43 @@
-// Formulario de nueva solicitud con validación de fechas y saldo
-import { useState } from 'react'
+// Formulario de nueva solicitud.
+// La app revisa las fechas y el saldo antes de enviar (para avisar rápido), y el servidor
+// vuelve a aplicar todas las reglas de negocio al guardar.
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { CircleAlert, Info, Paperclip, WifiOff } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
 import useOnline from '../../hooks/useOnline'
-import { leerFecha, diasHabiles } from '../../data/utilidades'
+import { leerFecha, diasHabiles, aISO, textoDeFecha } from '../../data/utilidades'
 import Encabezado from '../../components/Encabezado'
 import BarraNav from '../../components/BarraNav'
 
+// Mañana, como fecha sugerida para empezar
+function manana() {
+  const fecha = new Date()
+  fecha.setDate(fecha.getDate() + 1)
+  return textoDeFecha(fecha)
+}
+
 function NuevaSolicitud() {
-  const { datos, crearSolicitud } = useApp()
+  const { datos, tipos, crearSolicitud } = useApp()
   const online = useOnline()
   const navigate = useNavigate()
   const saldo = datos.trabajador.saldoVacaciones
 
-  // Valores del formulario (parten con el ejemplo del mockup)
-  const [tipo, setTipo] = useState('Vacaciones')
-  const [desde, setDesde] = useState('14/12/2026')
-  const [hasta, setHasta] = useState('18/12/2026')
+  const [tipoId, setTipoId] = useState('')
+  const [desde, setDesde] = useState(manana())
+  const [hasta, setHasta] = useState(manana())
   const [comentario, setComentario] = useState('')
-  const [archivo, setArchivo] = useState('')
+  const [errorServidor, setErrorServidor] = useState('')
+  const [enviando, setEnviando] = useState(false)
 
-  // ---- Validación ----
+  // Cuando llegan los tipos desde la API, se elige el primero
+  useEffect(() => {
+    if (!tipoId && tipos.length > 0) setTipoId(String(tipos[0].id))
+  }, [tipos, tipoId])
+
+  const tipo = tipos.find((t) => String(t.id) === tipoId)
+
+  // ---- Validación en la app (las mismas reglas las revisa el servidor) ----
   const inicio = leerFecha(desde)
   const fin = leerFecha(hasta)
   let error = null
@@ -32,24 +48,33 @@ function NuevaSolicitud() {
     error = { titulo: 'Fechas al revés', texto: 'La fecha de término no puede ser anterior a la de inicio.' }
   } else {
     dias = diasHabiles(inicio, fin)
-    if (tipo === 'Vacaciones' && dias > saldo) {
+    if (tipo && tipo.descuenta_saldo && dias > saldo) {
       error = { titulo: 'Saldo insuficiente', texto: `Pides ${dias} días hábiles y tu saldo disponible es de ${saldo} días. Ajusta la fecha de término.` }
+    } else if (tipo && tipo.dias_maximos && dias > tipo.dias_maximos) {
+      error = { titulo: 'Demasiados días', texto: `${tipo.nombre} permite como máximo ${tipo.dias_maximos} días hábiles por solicitud.` }
     }
   }
+  // El documento de respaldo todavía se sube solo desde la web
+  const requiereRespaldo = tipo && tipo.requiere_respaldo
 
-  // Botón del mockup que pone fechas que superan el saldo, para mostrar el error
-  const mostrandoEjemplo = hasta === '23/12/2026'
-  function verEjemplo() {
-    setTipo('Vacaciones')
-    setDesde('14/12/2026')
-    setHasta(mostrandoEjemplo ? '18/12/2026' : '23/12/2026')
-  }
-
-  function enviar(e) {
+  async function enviar(e) {
     e.preventDefault()
-    if (error || !online) return
-    const nueva = crearSolicitud({ tipo, desde, hasta, dias, comentario })
-    navigate('/enviada', { state: { id: nueva.id } })
+    if (error || !online || !tipo || requiereRespaldo) return
+    setErrorServidor('')
+    setEnviando(true)
+    try {
+      const nueva = await crearSolicitud({
+        tipoId: tipo.id,
+        fechaInicio: aISO(desde),
+        fechaTermino: aISO(hasta),
+        comentario,
+      })
+      navigate('/enviada', { state: { id: nueva.id } })
+    } catch (err) {
+      setErrorServidor(err.message) // por ejemplo: "La fecha de inicio no puede estar en el pasado."
+    } finally {
+      setEnviando(false)
+    }
   }
 
   return (
@@ -65,11 +90,10 @@ function NuevaSolicitud() {
 
         <div className="campo">
           <label htmlFor="tipo">Tipo de solicitud</label>
-          <select id="tipo" value={tipo} onChange={(e) => setTipo(e.target.value)}>
-            <option>Vacaciones</option>
-            <option>Día administrativo</option>
-            <option>Permiso médico</option>
-            <option>Cambio de turno</option>
+          <select id="tipo" value={tipoId} onChange={(e) => setTipoId(e.target.value)}>
+            {tipos.map((t) => (
+              <option key={t.id} value={t.id}>{t.nombre}</option>
+            ))}
           </select>
         </div>
 
@@ -93,7 +117,10 @@ function NuevaSolicitud() {
         ) : (
           <div id="mensaje-fechas" className="aviso aviso-verde">
             <Info size={20} style={{ flexShrink: 0 }} />
-            <span><strong>{dias} {dias === 1 ? 'día hábil' : 'días hábiles'}</strong>Saldo disponible: {saldo} días</span>
+            <span>
+              <strong>{dias} {dias === 1 ? 'día hábil' : 'días hábiles'}</strong>
+              {tipo && tipo.descuenta_saldo ? 'Saldo disponible: ' + saldo + ' días' : 'Este tipo no descuenta del saldo de vacaciones'}
+            </span>
           </div>
         )}
 
@@ -102,22 +129,22 @@ function NuevaSolicitud() {
           <textarea id="comentario" rows="3" placeholder="Agrega información para tu jefatura..." value={comentario} onChange={(e) => setComentario(e.target.value)} />
         </div>
 
-        {/* El archivo no se sube a ningún lado: solo se muestra su nombre */}
-        <label className="adjuntar">
-          <Paperclip size={22} color="#00705E" />
-          <span className="columna" style={{ gap: 3 }}>
-            <span style={{ fontSize: 14, fontWeight: 700, color: '#00594B' }}>{archivo || 'Adjuntar documento de respaldo'}</span>
-            <span className="texto-gris">PDF, JPG o PNG · Máx. 5 MB</span>
-          </span>
-          <input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={(e) => setArchivo(e.target.files[0]?.name || '')} />
-        </label>
+        {requiereRespaldo && (
+          <div className="aviso aviso-amarillo">
+            <Paperclip size={20} style={{ flexShrink: 0 }} />
+            <span><strong>Requiere documento de respaldo</strong>Por ahora, este tipo de solicitud se envía desde el sitio web, donde se puede adjuntar el documento.</span>
+          </div>
+        )}
 
-        <button type="button" onClick={verEjemplo} className="enlace-boton" style={{ alignSelf: 'flex-start', fontWeight: 400, textDecoration: 'underline' }}>
-          {mostrandoEjemplo ? 'Ocultar ejemplo de validación' : 'Ver ejemplo de validación'}
-        </button>
+        {errorServidor && (
+          <div role="alert" className="aviso aviso-rojo">
+            <CircleAlert size={20} style={{ flexShrink: 0 }} />
+            <span><strong>No se pudo enviar</strong>{errorServidor}</span>
+          </div>
+        )}
 
-        <button type="submit" className="boton" disabled={!!error || !online} style={{ marginTop: 4, height: 52 }}>
-          Enviar solicitud
+        <button type="submit" className="boton" disabled={!!error || !online || !tipo || requiereRespaldo || enviando} style={{ marginTop: 4, height: 52 }}>
+          {enviando ? 'Enviando…' : 'Enviar solicitud'}
         </button>
       </form>
       <BarraNav soloEscritorio />

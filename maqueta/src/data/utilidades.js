@@ -42,3 +42,54 @@ export function diasHabiles(inicio, fin) {
   }
   return dias
 }
+
+// ---------- Funciones para los datos que llegan de la API ----------
+
+const DIAS_CORTOS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb']
+
+// "2026-12-14" -> "14/12/2026"
+export function fechaCorta(iso) {
+  const [a, m, d] = iso.split('-')
+  return d + '/' + m + '/' + a
+}
+
+// "2026-12-14" -> fecha de JavaScript
+export function fechaDesdeISO(iso) {
+  const [a, m, d] = iso.split('-').map(Number)
+  return new Date(a, m - 1, d)
+}
+
+// "2026-12-14" -> "lun 14/12/2026"
+export function fechaLarga(iso) {
+  return DIAS_CORTOS[fechaDesdeISO(iso).getDay()] + ' ' + fechaCorta(iso)
+}
+
+// "14/12/2026" -> "2026-12-14" (el formato que espera la API)
+export function aISO(texto) {
+  const fecha = leerFecha(texto)
+  if (!fecha) return null
+  const dosDigitos = (n) => String(n).padStart(2, '0')
+  return fecha.getFullYear() + '-' + dosDigitos(fecha.getMonth() + 1) + '-' + dosDigitos(fecha.getDate())
+}
+
+// Fecha de JavaScript -> "14/12/2026"
+export function textoDeFecha(fecha) {
+  const dosDigitos = (n) => String(n).padStart(2, '0')
+  return dosDigitos(fecha.getDate()) + '/' + dosDigitos(fecha.getMonth() + 1) + '/' + fecha.getFullYear()
+}
+
+// "María González" o "maria.gonzales" -> "MG"
+export function iniciales(nombre) {
+  return nombre.split(/[\s._-]+/).filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join('')
+}
+
+// "maria.gonzales" -> "Maria"
+export function primerNombre(nombre) {
+  const primero = nombre.split(/[\s._-]+/)[0] || ''
+  return primero.charAt(0).toUpperCase() + primero.slice(1)
+}
+
+// "08:00:00" -> "08:00"
+export function hora(texto) {
+  return texto ? texto.slice(0, 5) : ''
+}

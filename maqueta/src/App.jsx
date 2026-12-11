@@ -16,8 +16,20 @@ import WebSolicitudes from './pages/jefatura/WebSolicitudes'
 import JefaBandeja from './pages/jefatura/JefaBandeja'
 import JefaDetalle from './pages/jefatura/JefaDetalle'
 import JefaCobertura from './pages/jefatura/JefaCobertura'
+import { useApp } from './context/AppContext'
 
 function App() {
+  const { usuario } = useApp()
+
+  // Sin sesión iniciada, cualquier ruta muestra el inicio de sesión
+  if (!usuario) {
+    return (
+      <Routes>
+        <Route path="*" element={<Login />} />
+      </Routes>
+    )
+  }
+
   return (
     <Routes>
       <Route path="/" element={<Login />} />
