@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">GesTurno</string>
+    <string name="title_activity_main">GesTurno</string>
+    <string name="package_name">cl.gesturno.app</string>
+    <string name="custom_url_scheme">cl.gesturno.app</string>
+</resources>
