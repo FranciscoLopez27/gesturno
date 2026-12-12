@@ -1,71 +1,43 @@
-# GesTurno: maqueta interactiva
+# GesTurno: app móvil y web (React + Capacitor)
 
-Esta carpeta tiene la **maqueta interactiva** de GesTurno: los mockups de la aplicación convertidos en pantallas que se pueden recorrer y usar desde el computador o el celular.
+Esta carpeta tiene la **app de GesTurno** para el trabajador y la jefatura. Empezó como la maqueta interactiva de los mockups y ahora está **conectada a la API de Django**: inicia sesión con usuarios reales y muestra el saldo, los turnos y las solicitudes de la base de datos.
 
-Sirve para mostrar cómo se verá y cómo se usará GesTurno, tanto para el **trabajador** (en el celular) como para la **jefatura** (en el computador y en el celular). Todavía no se conecta a una base de datos: trabaja con datos de ejemplo.
+Con **Capacitor**, el mismo código se publica de tres formas:
 
-> El sistema real (hecho en Django) está en la carpeta principal del repositorio. Ver el [README principal](../README.md).
+| Versión | Cómo se obtiene |
+|---|---|
+| **Web / PWA** | Publicada en **https://gesturno.vercel.app** |
+| **Android (APK)** | Se compila sola en GitHub: pestaña [Actions](https://github.com/FranciscoLopez27/gesturno/actions) → *App móvil (Android e iOS)* → *Artifacts* → **GesTurno-android-apk** |
+| **iOS** | Proyecto Xcode en `ios/`; GitHub lo compila para el simulador de iPhone (**GesTurno-ios-simulador**) |
 
-## Probarla sin instalar nada
-
-La maqueta está publicada en internet:
-
-**https://gesturno-app.vercel.app**
-
-Se puede abrir desde cualquier navegador. En el celular también se puede **instalar como aplicación**:
-
-- **Android (Chrome):** menú ⋮ → *Instalar aplicación*.
-- **iPhone (Safari):** botón *Compartir* → *Agregar a inicio*.
-
-Una vez instalada, se pueden seguir viendo los turnos aunque no haya internet.
+> El sistema Django y la API están en la carpeta principal del repositorio. Ver el [README principal](../README.md).
 
 ## Cómo usarla
 
-1. En la pantalla de inicio de sesión no hay que escribir usuario ni contraseña: basta con elegir **Trabajador** o **Jefatura** y presionar *Ingresar*.
+1. Inicia sesión con un usuario del sistema (por ejemplo, `maria.gonzales`). El servidor decide si entras como **trabajador** o como **jefatura** (usuarios con acceso al panel).
 2. Para ver cómo se conectan los dos roles:
-   - Entra como **Jefatura** y aprueba (o rechaza) una solicitud pendiente.
-   - Cierra sesión y entra como **Trabajador**.
-   - La solicitud aparece con su nuevo estado y llega una notificación.
-3. Si recargas la página, todo vuelve a los datos de ejemplo del principio.
+   - Como **trabajador**, crea una solicitud.
+   - Cierra sesión (en *Perfil*) y entra como **jefatura**; aprueba o rechaza la solicitud.
+   - Vuelve a entrar como trabajador: la solicitud aparece con su nuevo estado y el saldo actualizado.
+3. Los cambios quedan guardados en el servidor, también para el sitio y el panel de Django.
 
-## Qué pantallas tiene
+## Qué es real y qué es de ejemplo
 
-**Trabajador** (en el celular se ve como una app con barra abajo; en el computador, con un menú al costado)
+| Parte | Origen de los datos |
+|---|---|
+| Inicio de sesión | **Real** (usuario y contraseña de Django, con token) |
+| Inicio: saldo, próximo turno y pendientes | **Real** |
+| Mis turnos (también sin conexión, con los últimos datos guardados) | **Real** |
+| Mis solicitudes: ver, crear (con calendario) y cancelar | **Real**, con las reglas de negocio del servidor |
+| Jefatura: aprobar o rechazar | **Real**: descuenta o devuelve el saldo |
+| Planificación semanal, cobertura y reemplazos | Ejemplo (`src/data/datos.json`) |
+| Notificaciones | Ejemplo, solo dentro de la app |
 
-- **Inicio:** saldo de vacaciones, turno de hoy, solicitudes pendientes y actividad reciente.
-- **Mis turnos:** la semana de trabajo, con botones para avanzar o retroceder de semana.
-- **Mis solicitudes:** lista con filtros (todas, pendientes, aprobadas y rechazadas).
-- **Detalle de una solicitud:** sus datos, el historial de cambios y la opción de cancelarla si sigue pendiente.
-- **Nueva solicitud:** formulario que avisa si las fechas están mal o si no alcanza el saldo de vacaciones.
-- **Solicitud enviada:** confirmación con el resumen.
-- **Notificaciones:** avisos de solicitudes aprobadas o rechazadas.
-- **Perfil:** datos del trabajador y cerrar sesión.
-- **Instalar app:** pasos para iPhone y Android.
-- **Sin conexión:** si no hay internet aparece un aviso y no se pueden crear solicitudes nuevas.
+También quedan solo como diseño: Generar rotación, Equipo, Reportes, Historial de cambios, Mis datos, Ayuda y ¿Olvidaste tu contraseña? Las solicitudes que requieren documento de respaldo se envían desde el sitio web.
 
-**Jefatura en el computador**
+## Ejecutarla en tu computador
 
-- **Planificación de turnos:** la semana de todo el equipo, con una fila que cuenta cuántas personas hay por turno. Si hay menos de 2, se marca en rojo.
-- **Aprobación de solicitudes:** permite aprobar, rechazar o asignar un reemplazo.
-
-**Jefatura en el celular**
-
-- **Bandeja:** solicitudes por revisar.
-- **Revisar solicitud:** asignar reemplazo, aprobar o rechazar.
-- **Cobertura de hoy:** quién está en cada turno (solo para consultar).
-
-## Lo que todavía no funciona (es solo maqueta)
-
-- No hay usuarios ni contraseñas reales.
-- No hay base de datos: los cambios se pierden al recargar la página.
-- Las notificaciones aparecen solo dentro de la app; aún no llegan al teléfono como notificación real.
-- Algunos botones solo se muestran, sin función: Generar rotación, Equipo, Reportes, Historial de cambios, Mis datos, Ayuda y ¿Olvidaste tu contraseña?
-- El documento adjunto de una solicitud no se sube; solo se muestra su nombre.
-- La planificación tiene datos de una sola semana.
-
-## Ejecutarla en tu computador (opcional)
-
-Solo es necesario si quieres modificarla. Necesitas tener instalado [Node.js](https://nodejs.org/) (versión 20 o superior).
+Necesitas [Node.js](https://nodejs.org/) **24 o superior**.
 
 ```bash
 git clone https://github.com/FranciscoLopez27/gesturno.git
@@ -74,19 +46,45 @@ npm install
 npm run dev
 ```
 
-Luego abre en el navegador la dirección que aparece en la terminal (normalmente http://localhost:5173).
+Luego abre http://localhost:5173. Por defecto usa la API publicada (`https://gesturnoapp.pythonanywhere.com/api`). Para usar el servidor de tu computador, crea un archivo `.env.local` con:
 
-Para probar la versión final, con la instalación y el modo sin conexión activos:
+```
+VITE_API_URL=http://127.0.0.1:8000/api
+```
+
+## Generar las apps Android e iOS
+
+Las compila GitHub Actions en cada push que cambia esta carpeta (archivo `../.github/workflows/app-movil.yml`). Para hacerlo a mano:
 
 ```bash
-npm run build
-npm run preview
+npm run build          # compila la app web en dist/
+npx cap sync           # copia dist/ a los proyectos android/ e ios/
+npx cap open android   # abre el proyecto en Android Studio
+npx cap open ios       # abre el proyecto en Xcode (solo en macOS)
+```
+
+> En Windows, `npx cap sync ios` puede fallar al crear enlaces simbólicos (EPERM). No afecta a Android: el proyecto iOS se sincroniza y compila en macOS (por ejemplo, en GitHub Actions).
+
+## Estructura
+
+```
+maqueta/
+├── android/              Proyecto Android (Capacitor)
+├── ios/                  Proyecto iOS / Xcode (Capacitor)
+├── capacitor.config.json Nombre e identificador de la app (cl.gesturno.app)
+├── src/
+│   ├── api.js            Conexión con la API (token, peticiones y errores)
+│   ├── context/          Estado global: datos de la API + datos de ejemplo
+│   ├── pages/            Pantallas del trabajador y de la jefatura
+│   └── components/       Encabezado, barra de navegación, avisos, etc.
+└── vite.config.js        Configuración de Vite y de la PWA
 ```
 
 ## Con qué se hizo
 
-- **React**, una herramienta para construir pantallas web, junto con **Vite** para ejecutarla.
-- **PWA** (aplicación web progresiva): lo que permite instalarla en el celular y usarla sin conexión.
+- **React** y **Vite** para las pantallas.
+- **Capacitor** para generar las apps Android e iOS desde el mismo código.
+- **PWA** (aplicación web progresiva) para instalarla desde el navegador.
 - Íconos de **Lucide** y fuente **Roboto**.
 
 ## Integrantes
