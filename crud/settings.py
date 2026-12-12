@@ -139,7 +139,7 @@ REST_FRAMEWORK = {
 # Direcciones donde la APP puede llamar a la API
 CORS_ALLOWED_ORIGINS = [
     'http://localhost:5173', # maqueta en desarrollo (Vite)
-    'https://gesturno-app.vercel.app', # maqueta publicada
+    'https://gesturno.vercel.app', # maqueta publicada en Vercel
     'capacitor://localhost', # app instalada en iPhone
     'https://localhost', # app instalada en Android
 ]
