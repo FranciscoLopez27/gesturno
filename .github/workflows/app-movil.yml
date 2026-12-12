@@ -34,6 +34,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          cache: gradle
 
       - name: Instalar las dependencias de la maqueta
         run: npm ci
