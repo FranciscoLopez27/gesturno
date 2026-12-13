@@ -27,7 +27,7 @@ function SolicitudEnviada() {
         </span>
         <h1 style={{ marginTop: 10, fontSize: 24, fontWeight: 700 }}>¡Solicitud enviada!</h1>
         <p style={{ fontSize: 15, lineHeight: 1.5, color: '#3D4D52', maxWidth: 300 }}>
-          Tu jefatura recibió la solicitud. Te avisaremos con una notificación cuando sea aprobada o rechazada.
+          Tu jefatura recibió la solicitud. Verás la respuesta en Mis Solicitudes cuando sea aprobada o rechazada.
         </p>
       </div>
 
