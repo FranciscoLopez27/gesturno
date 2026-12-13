@@ -153,8 +153,8 @@ Una instalación nueva parte vacía. Entra al panel de la jefatura (http://127.0
    |---|---|---|---|
    | Vacaciones | (vacío) | No | Sí |
    | Permiso médico | (vacío) | Sí | No |
-   | Matrimonio | 5 | No | No |
-   | Nacimiento | 5 | No | No |
+   | Matrimonio | 5 | Sí | No |
+   | Nacimiento | 5 | Sí | No |
    | Día administrativo | 1 | No | No |
 
 3. **Un perfil** para el trabajador, con sus días de vacaciones disponibles (por ejemplo, 10).
