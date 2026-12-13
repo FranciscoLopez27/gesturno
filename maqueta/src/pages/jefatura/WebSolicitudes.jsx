@@ -138,7 +138,7 @@ function WebSolicitudes() {
               ) : (
                 <div className="aviso aviso-oscuro" role="status">
                   <Bell size={20} style={{ flexShrink: 0 }} />
-                  <span>Se envió una notificación push a {sel.nombre} y su calendario se actualizó en la app.</span>
+                  <span>El estado de la solicitud y el saldo de {sel.nombre} se actualizaron en el sistema.</span>
                 </div>
               )}
             </section>

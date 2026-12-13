@@ -14,8 +14,8 @@ function JefaDetalle() {
 
   const pendiente = s.estado === 'Pendiente'
   const mensaje = s.estado === 'Aprobada'
-    ? `Solicitud aprobada. ${s.nombre} recibió una notificación push y su calendario se actualizó.`
-    : `Solicitud rechazada. ${s.nombre} recibió una notificación push con la respuesta.`
+    ? `Solicitud aprobada. El saldo y el estado de ${s.nombre} ya se actualizaron en el sistema.`
+    : `Solicitud rechazada. ${s.nombre} verá el nuevo estado al abrir su app.`
 
   return (
     <div className="movil">

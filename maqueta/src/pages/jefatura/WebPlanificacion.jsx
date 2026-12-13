@@ -54,7 +54,7 @@ function WebPlanificacion() {
           </span>
           <span className="texto-chico">
             {publicado
-              ? `Se envió una notificación push a las ${datos.equipo.length} personas del equipo.`
+              ? `Cambios publicados (simulación: la planificación aún no está conectada al servidor).`
               : 'Última publicación: 26/11/2026 · 16:15 por Carolina Rojas'}
           </span>
         </div>
